@@ -5,7 +5,7 @@ extends HBoxContainer
 # Friends, Requests and Blocked pages and by the search pop-up, so every list looks the same.
 #
 # kind decides the status text and buttons (the action names are what action_pressed sends):
-#   "friend"        Online/Offline     Visit -> "visit" (their dorm), Unfriend -> "unfriend", Star -> "star"/"unstar",
+#   "friend"        Online/Offline     Visit -> "visit" (their dorm), Unfriend -> "unfriend", star sprite -> "star"/"unstar",
 #                                      Block -> "block"
 #   "incoming"      wants to be friends    Add -> "accept", Nope -> "decline"
 #   "outgoing"      request sent           (no buttons)
@@ -18,6 +18,11 @@ signal action_pressed(action: String, info: Dictionary)
 # Yellow buttons for the main action, dark for the other one (same themes as the rest of the UI).
 const YELLOW_THEME := preload("res://client/assets/sub-theme-2.tres")
 const DARK_THEME := preload("res://client/assets/base-theme.tres")
+
+# Star sprites for the favorite button: filled yellow when starred, white when not.
+const STAR_TEXTURE := preload("res://client/assets/buttons/star.png")
+const UNSTAR_TEXTURE := preload("res://client/assets/buttons/unstar.png")
+const STAR_SIZE := Vector2(80, 80)
 
 # The person this row shows (one entry from friends_list_result or search_users_result).
 var info: Dictionary = {}
@@ -55,10 +60,7 @@ func setup(person: Dictionary, kind: String) -> void:
 			visit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			_add_button("Unfriend", "unfriend", DARK_THEME, manage_actions)
 			_add_button("Block", "block", DARK_THEME, manage_actions)
-			if person.get("starred", false):
-				_add_button("Starred", "unstar", YELLOW_THEME, favorite)
-			else:
-				_add_button("Star", "star", DARK_THEME, favorite)
+			_add_star(person.get("starred", false))
 		"incoming":
 			label_status.text = "wants to be friends"
 			_add_button("Add", "accept", YELLOW_THEME)
@@ -105,3 +107,20 @@ func _add_button(text: String, action: String, button_theme: Theme, target: Cont
 	else:
 		actions.add_child(button)
 	return button
+
+
+# Adds the star sprite button to the favorite column. A starred friend shows the yellow star and pressing it sends
+# "unstar"; otherwise it shows the white star and sends "star". Hovering shows the other sprite as a preview.
+func _add_star(starred: bool) -> void:
+	var button := TextureButton.new()
+	button.texture_normal = STAR_TEXTURE if starred else UNSTAR_TEXTURE
+	button.texture_hover = UNSTAR_TEXTURE if starred else STAR_TEXTURE
+	button.ignore_texture_size = true
+	button.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+	button.custom_minimum_size = STAR_SIZE
+	button.tooltip_text = "Unstar" if starred else "Star"
+	button.focus_mode = Control.FOCUS_NONE
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	var action := "unstar" if starred else "star"
+	button.pressed.connect(func(): action_pressed.emit(action, info))
+	favorite.add_child(button)
