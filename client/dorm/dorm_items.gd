@@ -1,15 +1,27 @@
 class_name DormItems
 extends RefCounted
 
+# How to add a new dorm item (4 steps):
+# 1. Art: put the PNG in client/assets/dorm/ and let Godot import it. Trim the empty transparent space,
+#    because it makes the selection frame and click area bigger than the visible item.
+# 2. Client: add `"<key>": preload("res://client/assets/dorm/<file>.png"),` to SPRITES below.
+# 3. Server: add a row to the item_catalog seed at the end of server/sql/schema.sql:
+#    (name, description, category, sprite_key, min_scale, max_scale, starter_qty)
+#    sprite_key must match the key from step 2 exactly. category is furniture / decoration / plant, which
+#    picks the belt tab. A new category also needs a new tab button in item_belt.tscn.
+# 4. Database: run the seed on each database. Locally: psql "$DATABASE_URL" -f server/sql/schema.sql.
+#    On the VM: git pull doesn't bring server/sql/, so paste the INSERT block into psql there. You don't
+#    need to restart the server. Then test: Edit in your dorm, place it, Save, and re-enter.
+
+
 # The pictures for dorm items, looked up by the catalog's sprite_key (server/sql/schema.sql seeds item_catalog with
 # the same keys). To add an item: drop its PNG in client/assets/dorm/, add a line here, and add a row to the seed.
 
 const SPRITES := {
 	"bookshelf": preload("res://client/assets/dorm/bookshelf.png"),
-	"ukulele": preload("res://client/assets/dorm/guitar.png"),
-	"photo-hanger": preload("res://client/assets/dorm/photo-hanger.png"),
-	"string_lights": preload("res://client/assets/dorm/photo-hanger.png"),
-	"wardrobe": preload("res://client/assets/dorm/wardrobe.png"),
+	"ukulele": preload("res://client/assets/dorm/ukulele.png"),	
+	"photo_hanger": preload("res://client/assets/dorm/photo-hanger.png"),
+	"string_lights": preload("res://client/assets/dorm/string-lights.png"),
 	"drawers": preload("res://client/assets/dorm/drawers.png"),
 	"teddy_bear": preload("res://client/assets/dorm/bear.png"),
 	"blanket": preload("res://client/assets/dorm/blanket.png"),
@@ -17,6 +29,9 @@ const SPRITES := {
 	"cat_photo": preload("res://client/assets/dorm/cat-photo.png"),
 	"night_sky_polaroid": preload("res://client/assets/dorm/night-sky-polaroid.png"),
 	"sheep_photo": preload("res://client/assets/dorm/sheep-photo.png"),
+	"bed": preload("res://client/assets/dorm/bed.png"),
+	"wardrobe": preload("res://client/assets/dorm/wardrobe.png"),
+	"flower_vase": preload("res://client/assets/dorm/flower-vase.png")
 }
 
 # Cropped previews already made: sprite_key -> Texture2D (cropping reads the image, so it's done once per item).

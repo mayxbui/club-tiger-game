@@ -1,0 +1,18 @@
+[gd_resource type="Theme" format=3 uid="uid://d1v4psbppwist"]
+
+[ext_resource type="FontFile" uid="uid://2f1nvd6ble8q" path="res://client/assets/fonts/Inter/Inter-VariableFont_opsz,wght.ttf" id="1_eejw4"]
+[ext_resource type="Texture2D" uid="uid://ium1m6lb1cmh" path="res://client/assets/buttons/btn-lg-black.png" id="2_eejw4"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7v0uv"]
+content_margin_left = 15.0
+content_margin_top = 10.0
+content_margin_right = 15.0
+content_margin_bottom = 10.0
+texture = ExtResource("2_eejw4")
+
+[resource]
+default_font = ExtResource("1_eejw4")
+default_font_size = 20
+TooltipPanel/font_sizes/title_font_size = 30
+TooltipPanel/fonts/title_font = ExtResource("1_eejw4")
+TooltipPanel/styles/panel = SubResource("StyleBoxTexture_7v0uv")
