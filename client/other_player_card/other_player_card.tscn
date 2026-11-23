@@ -1,22 +1,22 @@
 [gd_scene format=3 uid="uid://dt4x1rbynec5v"]
 
 [ext_resource type="Script" uid="uid://cyg3elb6kwmys" path="res://client/other_player_card/other_player_card.gd" id="1_card"]
-[ext_resource type="Texture2D" uid="uid://csft3vuo5q7cy" path="res://client/assets/page-card/Card.png" id="2_card"]
-[ext_resource type="Texture2D" uid="uid://duk1vt1cnm26t" path="res://client/assets/page-card/card-white.png" id="3_white"]
+[ext_resource type="Texture2D" uid="uid://8uyiffkfchll" path="res://client/assets/page-card/gif-yellow-card.png" id="2_44j6f"]
+[ext_resource type="Texture2D" uid="uid://djllvnlvs16hw" path="res://client/assets/page-card/gif-white-card.png" id="3_3ksoe"]
 [ext_resource type="LabelSettings" uid="uid://bieh15rrbajlw" path="res://client/assets/label_settings.tres" id="4_title"]
 [ext_resource type="PackedScene" uid="uid://c8ipe7ahbtqpj" path="res://client/player/player_skeleton.tscn" id="5_skel"]
 [ext_resource type="FontFile" uid="uid://yyijoq0wsu80" path="res://client/assets/fonts/Inter/static/Inter_24pt-Medium.ttf" id="6_medium"]
 [ext_resource type="Theme" uid="uid://dfungdn576rvd" path="res://client/assets/sub-theme-2.tres" id="7_yellow"]
 [ext_resource type="Theme" uid="uid://cry0ofe88mrqq" path="res://client/assets/sub-theme.tres" id="8_white"]
 [ext_resource type="Theme" uid="uid://1d8kr2ebnkqb" path="res://client/assets/base-theme.tres" id="9_base"]
-[ext_resource type="PackedScene" path="res://client/ui/confirm_dialog.tscn" id="10_confirm"]
+[ext_resource type="PackedScene" uid="uid://bes3uvi0qag3e" path="res://client/ui/confirm_dialog.tscn" id="10_confirm"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_card"]
 content_margin_left = 24.0
 content_margin_top = 24.0
 content_margin_right = 24.0
 content_margin_bottom = 24.0
-texture = ExtResource("2_card")
+texture = ExtResource("2_44j6f")
 texture_margin_left = 60.0
 texture_margin_top = 60.0
 texture_margin_right = 60.0
@@ -27,7 +27,7 @@ content_margin_left = 30.0
 content_margin_top = 30.0
 content_margin_right = 30.0
 content_margin_bottom = 30.0
-texture = ExtResource("3_white")
+texture = ExtResource("3_3ksoe")
 texture_margin_left = 60.0
 texture_margin_top = 60.0
 texture_margin_right = 60.0

@@ -4,8 +4,9 @@
 
 [resource]
 font = ExtResource("1_ccqmy")
-font_size = 60
+font_size = 32
 font_color = Color(0, 0, 0, 1)
+outline_size = 22
 shadow_size = 15
 shadow_color = Color(0, 0, 0, 0.08235294)
 shadow_offset = Vector2(1.22, 1)

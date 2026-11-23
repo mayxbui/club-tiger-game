@@ -2,6 +2,6 @@
 
 [ext_resource type="PackedScene" path="res://client/player_card/list_page.tscn" id="1_base"]
 
-[node name="RequestPage" instance=ExtResource("1_base")]
+[node name="RequestPage" unique_id=1398314991 instance=ExtResource("1_base")]
 kind = "requests"
 title = "Tiger Requests"

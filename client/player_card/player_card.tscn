@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://7gulqypbu8px"]
 
 [ext_resource type="Script" uid="uid://vldwvcbdhefg" path="res://client/player_card/player_card.gd" id="1_card"]
-[ext_resource type="Texture2D" uid="uid://csft3vuo5q7cy" path="res://client/assets/page-card/Card.png" id="2_card"]
-[ext_resource type="Texture2D" uid="uid://duk1vt1cnm26t" path="res://client/assets/page-card/card-white.png" id="3_white"]
+[ext_resource type="Texture2D" uid="uid://8uyiffkfchll" path="res://client/assets/page-card/gif-yellow-card.png" id="2_a8eil"]
+[ext_resource type="Texture2D" uid="uid://djllvnlvs16hw" path="res://client/assets/page-card/gif-white-card.png" id="3_3hftu"]
 [ext_resource type="Texture2D" uid="uid://cw0lh62u40fwx" path="res://client/assets/buttons/btn-edit.png" id="4_edit"]
 [ext_resource type="Texture2D" uid="uid://bj5semtccjge3" path="res://client/assets/buttons/btn-tiger.png" id="5_tiger"]
 [ext_resource type="Texture2D" uid="uid://dhur8rsf7ldpa" path="res://client/assets/buttons/btn-bell.png" id="6_bell"]
@@ -12,14 +12,14 @@
 [ext_resource type="PackedScene" uid="uid://d3s335lwnydif" path="res://client/player_card/request_page.tscn" id="10_request_page"]
 [ext_resource type="PackedScene" uid="uid://cyph4g8pmv8bq" path="res://client/player_card/blocked_page.tscn" id="11_blocked_page"]
 [ext_resource type="Theme" uid="uid://1d8kr2ebnkqb" path="res://client/assets/base-theme.tres" id="12_base"]
-[ext_resource type="PackedScene" path="res://client/ui/confirm_dialog.tscn" id="13_confirm"]
+[ext_resource type="PackedScene" uid="uid://bes3uvi0qag3e" path="res://client/ui/confirm_dialog.tscn" id="13_confirm"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_card"]
 content_margin_left = 24.0
 content_margin_top = 24.0
 content_margin_right = 24.0
 content_margin_bottom = 24.0
-texture = ExtResource("2_card")
+texture = ExtResource("2_a8eil")
 texture_margin_left = 60.0
 texture_margin_top = 60.0
 texture_margin_right = 60.0
@@ -30,7 +30,7 @@ content_margin_left = 16.0
 content_margin_top = 16.0
 content_margin_right = 16.0
 content_margin_bottom = 16.0
-texture = ExtResource("3_white")
+texture = ExtResource("3_3hftu")
 texture_margin_left = 60.0
 texture_margin_top = 60.0
 texture_margin_right = 60.0
@@ -46,7 +46,6 @@ content_margin_bottom = 4.0
 
 [node name="PlayerCard" type="CanvasLayer" unique_id=2035569056]
 layer = 2
-visible = false
 script = ExtResource("1_card")
 card_scale = 0.65
 
@@ -77,7 +76,6 @@ theme_override_styles/tab_focus = SubResource("StyleBoxEmpty_bar")
 tab_alignment = 1
 current_tab = 0
 tabs_position = 1
-use_hidden_tabs_for_min_size = false
 tab_0/icon = ExtResource("4_edit")
 tab_1/icon = ExtResource("5_tiger")
 tab_2/icon = ExtResource("6_bell")
@@ -112,6 +110,6 @@ focus_mode = 0
 theme = ExtResource("12_base")
 text = "X"
 
-[node name="ConfirmDialog" parent="." instance=ExtResource("13_confirm")]
+[node name="ConfirmDialog" parent="." unique_id=141649099 instance=ExtResource("13_confirm")]
 
 [connection signal="pressed" from="Card/BtnClose" to="." method="_on_btn_close_pressed"]

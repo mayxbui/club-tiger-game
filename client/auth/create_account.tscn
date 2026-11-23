@@ -6,46 +6,17 @@
 [ext_resource type="Texture2D" uid="uid://bgx08q40r8jqb" path="res://client/assets/backgrounds/sign_up.png" id="2_iycys"]
 [ext_resource type="PackedScene" uid="uid://csu2nqwhlsixs" path="res://client/player/character_customizer.tscn" id="3_hxtys"]
 [ext_resource type="LabelSettings" uid="uid://bieh15rrbajlw" path="res://client/assets/label_settings.tres" id="3_lh2gn"]
-[ext_resource type="Texture2D" uid="uid://cq0wy76m2jq1t" path="res://client/assets/buttons/btn-sm-white.png" id="4_pwe3t"]
 [ext_resource type="Texture2D" uid="uid://duk1vt1cnm26t" path="res://client/assets/page-card/card-white.png" id="4_sslf2"]
-[ext_resource type="Texture2D" uid="uid://cue8nq8je772s" path="res://client/assets/buttons/btn-sm-yellow.png" id="5_yp56v"]
-[ext_resource type="Texture2D" uid="uid://d253r1ptsca2j" path="res://client/assets/input/user-input-white.png" id="6_pwe3t"]
-[ext_resource type="Texture2D" uid="uid://ium1m6lb1cmh" path="res://client/assets/buttons/btn-lg-black.png" id="10_hlaid"]
+[ext_resource type="Theme" uid="uid://dfungdn576rvd" path="res://client/assets/sub-theme-2.tres" id="10_lh2gn"]
 [ext_resource type="FontFile" uid="uid://3trnlsdvfrph" path="res://client/assets/fonts/Inter/static/Inter_18pt-Medium.ttf" id="10_s26im"]
-[ext_resource type="Texture2D" uid="uid://cbnq8nqp0hebn" path="res://client/assets/buttons/btn-lg-yellow.png" id="11_s26im"]
+[ext_resource type="Theme" uid="uid://cry0ofe88mrqq" path="res://client/assets/sub-theme.tres" id="13_oiuxh"]
 [ext_resource type="FontFile" uid="uid://yyijoq0wsu80" path="res://client/assets/fonts/Inter/static/Inter_24pt-Medium.ttf" id="13_va36v"]
+[ext_resource type="Theme" uid="uid://1d8kr2ebnkqb" path="res://client/assets/base-theme.tres" id="14_oiuxh"]
 [ext_resource type="LabelSettings" path="res://client/assets/error_label_settings.tres" id="99_error"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_uaicx"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xhnv7"]
-texture = ExtResource("4_pwe3t")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pwe3t"]
-texture = ExtResource("5_yp56v")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sslf2"]
-texture = ExtResource("10_hlaid")
-
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_172lf"]
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_iwtvl"]
-texture = ExtResource("6_pwe3t")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hlaid"]
-texture = ExtResource("6_pwe3t")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s26im"]
-texture = ExtResource("6_pwe3t")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yjky5"]
-texture = ExtResource("10_hlaid")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d7vgm"]
-texture = ExtResource("11_s26im")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_va36v"]
-texture = ExtResource("11_s26im")
 
 [node name="CreateAccount" type="Node2D" unique_id=324003326]
 script = ExtResource("1_create_account")
@@ -66,9 +37,9 @@ theme_override_styles/panel = SubResource("StyleBoxEmpty_uaicx")
 [node name="LabelTitle" type="Label" parent="CanvasLayer/OuterPanel" unique_id=874482369]
 layout_mode = 0
 offset_left = 521.0
-offset_top = 27.0
+offset_top = 33.0
 offset_right = 1198.0
-offset_bottom = 79.0
+offset_bottom = 89.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 32
 text = "Create Your Character"
@@ -83,15 +54,13 @@ offset_top = 25.0
 offset_right = 221.0
 offset_bottom = 99.0
 tooltip_text = "Back"
+theme = ExtResource("13_oiuxh")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0.98988444, 0.8445974, 0.23802885, 1)
 theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("2_fjfd6")
 theme_override_font_sizes/font_size = 30
-theme_override_styles/normal = SubResource("StyleBoxTexture_xhnv7")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_pwe3t")
-theme_override_styles/hover = SubResource("StyleBoxTexture_sslf2")
 text = "Back"
 
 [node name="CharacterPanel" type="Panel" parent="CanvasLayer/OuterPanel" unique_id=157415224]
@@ -121,11 +90,11 @@ offset_left = 101.83264
 offset_top = 565.929
 offset_right = 454.83264
 offset_bottom = 638.929
+theme = ExtResource("10_lh2gn")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_placeholder_color = Color(0.15693116, 0.15693155, 0.15693125, 0.6)
 theme_override_fonts/font = ExtResource("10_s26im")
 theme_override_font_sizes/font_size = 22
-theme_override_styles/normal = SubResource("StyleBoxTexture_iwtvl")
 placeholder_text = "Username"
 alignment = 1
 max_length = 20
@@ -141,11 +110,11 @@ offset_left = 1168.8326
 offset_top = 259.92902
 offset_right = 1588.8326
 offset_bottom = 342.92902
+theme = ExtResource("13_oiuxh")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_placeholder_color = Color(0, 0, 0, 0.6)
 theme_override_fonts/font = ExtResource("10_s26im")
 theme_override_font_sizes/font_size = 23
-theme_override_styles/normal = SubResource("StyleBoxTexture_hlaid")
 placeholder_text = "Enter your email"
 alignment = 1
 backspace_deletes_composite_character_enabled = true
@@ -157,11 +126,11 @@ offset_left = 1168.8326
 offset_top = 349.92902
 offset_right = 1588.8326
 offset_bottom = 423.92902
+theme = ExtResource("13_oiuxh")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_placeholder_color = Color(0.0739884, 0.073988624, 0.073988445, 0.6)
 theme_override_fonts/font = ExtResource("10_s26im")
 theme_override_font_sizes/font_size = 23
-theme_override_styles/normal = SubResource("StyleBoxTexture_s26im")
 placeholder_text = "Enter your password"
 alignment = 1
 backspace_deletes_composite_character_enabled = true
@@ -190,15 +159,13 @@ offset_top = 497.0
 offset_right = 1598.0
 offset_bottom = 566.3719
 scale = Vector2(1, 1.009054)
+theme = ExtResource("14_oiuxh")
 theme_override_colors/font_color = Color(0.99567145, 0.8987797, 0.5378617, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("2_fjfd6")
 theme_override_font_sizes/font_size = 23
-theme_override_styles/normal = SubResource("StyleBoxTexture_yjky5")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_d7vgm")
-theme_override_styles/hover = SubResource("StyleBoxTexture_va36v")
 text = "Create an account"
 
 [node name="BtnLogin" type="Button" parent="CanvasLayer/OuterPanel" unique_id=870284456]

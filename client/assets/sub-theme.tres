@@ -1,36 +1,50 @@
 [gd_resource type="Theme" format=3 uid="uid://cry0ofe88mrqq"]
 
 [ext_resource type="FontFile" uid="uid://bsalahsy1ev2h" path="res://client/assets/fonts/Ribeye/Ribeye-Regular.ttf" id="1_nwkwk"]
-[ext_resource type="Texture2D" uid="uid://cbnq8nqp0hebn" path="res://client/assets/buttons/btn-lg-yellow.png" id="2_1numw"]
-[ext_resource type="Texture2D" uid="uid://d253r1ptsca2j" path="res://client/assets/input/user-input-white.png" id="3_cxj1r"]
+[ext_resource type="Texture2D" uid="uid://bsdr0p28fv1f3" path="res://client/assets/buttons/gif-btn-yellow.png" id="2_77bc4"]
+[ext_resource type="Texture2D" uid="uid://bflblrm0x3i06" path="res://client/assets/buttons/gif-btn/gif-btn-yellow-1.png" id="3_fhejr"]
 [ext_resource type="FontFile" uid="uid://yyijoq0wsu80" path="res://client/assets/fonts/Inter/static/Inter_24pt-Medium.ttf" id="4_1numw"]
-[ext_resource type="Texture2D" uid="uid://cue8nq8je772s" path="res://client/assets/buttons/btn-sm-yellow.png" id="4_cxj1r"]
+[ext_resource type="Texture2D" uid="uid://bor38l5v7t6u0" path="res://client/assets/buttons/gif-btn/gif-btn-yellow-2.png" id="4_dueqt"]
+[ext_resource type="Texture2D" uid="uid://b8hbn8k1ptsyd" path="res://client/assets/buttons/gif-btn/gif-btn-yellow-0.png" id="5_sag3m"]
+[ext_resource type="Texture2D" uid="uid://dgiwjcppvhbik" path="res://client/assets/buttons/gif-btn/gif-btn-white-2.png" id="6_fhejr"]
+[ext_resource type="Texture2D" uid="uid://2brtle7pkv2r" path="res://client/assets/buttons/gif-btn/gif-btn-white-0.png" id="8_fhejr"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pdke5"]
+texture = ExtResource("5_sag3m")
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_pdke5"]
+frames = 3
+frame_0/texture = ExtResource("5_sag3m")
+frame_0/duration = 0.2
+frame_1/texture = ExtResource("3_fhejr")
+frame_1/duration = 0.2
+frame_2/texture = ExtResource("4_dueqt")
+frame_2/duration = 0.2
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cy6u5"]
 content_margin_left = 25.0
 content_margin_right = 25.0
-texture = ExtResource("2_1numw")
+texture = SubResource("AnimatedTexture_pdke5")
+texture_margin_top = 5.0
+texture_margin_bottom = 5.0
+region_rect = Rect2(0, 3.400055, 1462, 361.59995)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k5upr"]
+texture = ExtResource("6_fhejr")
 texture_margin_top = 5.0
 texture_margin_bottom = 5.0
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mp130"]
-content_margin_left = 25.0
-content_margin_right = 25.0
-texture = ExtResource("3_cxj1r")
-texture_margin_top = 5.0
-texture_margin_bottom = 5.0
+[sub_resource type="AtlasTexture" id="AtlasTexture_77bc4"]
+atlas = ExtResource("2_77bc4")
+region = Rect2(2900, 0, 1450, 365)
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_idxj4"]
-content_margin_left = 25.0
-content_margin_right = 25.0
-texture = ExtResource("4_cxj1r")
-texture_margin_top = 5.0
-texture_margin_bottom = 5.0
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dueqt"]
+texture = SubResource("AtlasTexture_77bc4")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_77bc4"]
 content_margin_left = 25.0
 content_margin_right = 25.0
-texture = ExtResource("3_cxj1r")
+texture = ExtResource("8_fhejr")
 expand_margin_top = 5.0
 expand_margin_bottom = 5.0
 
@@ -40,9 +54,10 @@ Button/colors/font_hover_color = Color(0, 0, 0, 1)
 Button/colors/font_pressed_color = Color(0, 0, 0, 1)
 Button/font_sizes/font_size = 30
 Button/fonts/font = ExtResource("1_nwkwk")
+Button/styles/focus = SubResource("StyleBoxTexture_pdke5")
 Button/styles/hover = SubResource("StyleBoxTexture_cy6u5")
-Button/styles/normal = SubResource("StyleBoxTexture_mp130")
-Button/styles/pressed = SubResource("StyleBoxTexture_idxj4")
+Button/styles/normal = SubResource("StyleBoxTexture_k5upr")
+Button/styles/pressed = SubResource("StyleBoxTexture_dueqt")
 LineEdit/colors/font_color = Color(0, 0, 0, 1)
 LineEdit/colors/selection_color = Color(0.19215687, 0.18039216, 0.1764706, 0.6039216)
 LineEdit/fonts/font = ExtResource("4_1numw")

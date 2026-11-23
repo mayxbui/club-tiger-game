@@ -4,10 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://bgx08q40r8jqb" path="res://client/assets/backgrounds/sign_up.png" id="2_6ndeg"]
 [ext_resource type="FontFile" uid="uid://bsalahsy1ev2h" path="res://client/assets/fonts/Ribeye/Ribeye-Regular.ttf" id="2_yyyy5"]
 [ext_resource type="Theme" uid="uid://1d8kr2ebnkqb" path="res://client/assets/base-theme.tres" id="3_j6t6f"]
-[ext_resource type="Texture2D" uid="uid://d253r1ptsca2j" path="res://client/assets/input/user-input-white.png" id="4_6ndeg"]
-[ext_resource type="Texture2D" uid="uid://ium1m6lb1cmh" path="res://client/assets/buttons/btn-lg-black.png" id="4_svile"]
 [ext_resource type="FontFile" uid="uid://yyijoq0wsu80" path="res://client/assets/fonts/Inter/static/Inter_24pt-Medium.ttf" id="4_uct0n"]
-[ext_resource type="LabelSettings" path="res://client/assets/error_label_settings.tres" id="99_error"]
+[ext_resource type="LabelSettings" uid="uid://cl1ykw4tolkrc" path="res://client/assets/error_label_settings.tres" id="99_error"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_17ycr"]
 font = ExtResource("2_yyyy5")
@@ -21,17 +19,8 @@ font_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_yyyy5"]
 font = ExtResource("2_yyyy5")
-font_size = 88
+font_size = 70
 font_color = Color(0, 0, 0, 1)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6ndeg"]
-texture = ExtResource("4_svile")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_svile"]
-texture = ExtResource("4_6ndeg")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uct0n"]
-texture = ExtResource("4_6ndeg")
 
 [node name="Signin" type="Node2D" unique_id=1175616778]
 script = ExtResource("1_signin")
@@ -168,10 +157,7 @@ theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("2_yyyy5")
 theme_override_font_sizes/font_size = 30
-theme_override_styles/normal = SubResource("StyleBoxTexture_6ndeg")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_svile")
-theme_override_styles/hover = SubResource("StyleBoxTexture_uct0n")
-text = "Login"
+text = "Let's go!"
 
 [node name="BtnCreate" type="Button" parent="." unique_id=1943737524]
 offset_left = 676.0
@@ -189,10 +175,10 @@ text = "Don't have an account? Create an account"
 flat = true
 
 [node name="LabelDebug" type="Label" parent="." unique_id=783612726]
-offset_left = 610.0
+offset_left = 629.0
 offset_top = 910.0
 offset_right = 1330.0
-offset_bottom = 990.0
+offset_bottom = 984.0
 label_settings = ExtResource("99_error")
 horizontal_alignment = 1
 vertical_alignment = 1

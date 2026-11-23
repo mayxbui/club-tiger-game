@@ -111,7 +111,7 @@ focus_mode = 0
 theme = ExtResource("2_sub")
 text = "Edit"
 
-[node name="BtnMyDorm" type="Button" parent="RoomButtons"]
+[node name="BtnMyDorm" type="Button" parent="RoomButtons" unique_id=1687495379]
 visible = false
 custom_minimum_size = Vector2(140, 62)
 layout_mode = 2
@@ -138,5 +138,5 @@ transform = Transform2D(1, 0, 0, 1, -30, -50)
 [connection signal="text_submitted" from="ChatPanel/VBox/HBox/ChatInput" to="." method="_on_chat_input_text_submitted"]
 [connection signal="pressed" from="ChatPanel/VBox/HBox/BtnSend" to="." method="_on_btn_send_pressed"]
 [connection signal="pressed" from="RoomButtons/BtnEdit" to="." method="_on_btn_edit_pressed"]
-[connection signal="pressed" from="RoomButtons/BtnPlace" to="." method="_on_btn_place_pressed"]
 [connection signal="pressed" from="RoomButtons/BtnMyDorm" to="." method="_on_btn_my_dorm_pressed"]
+[connection signal="pressed" from="RoomButtons/BtnPlace" to="." method="_on_btn_place_pressed"]

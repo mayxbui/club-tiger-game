@@ -4,8 +4,6 @@
 [ext_resource type="FontFile" uid="uid://bsalahsy1ev2h" path="res://client/assets/fonts/Ribeye/Ribeye-Regular.ttf" id="2_cs1pr"]
 [ext_resource type="Texture2D" uid="uid://drlbamphmm2ev" path="res://client/assets/backgrounds/splash-screen.png" id="3_a1e2x"]
 [ext_resource type="Theme" uid="uid://cry0ofe88mrqq" path="res://client/assets/sub-theme.tres" id="4_pypgr"]
-[ext_resource type="Texture2D" uid="uid://2uanh5rafild" path="res://client/assets/buttons/btn-lg-white.png" id="5_jlk3i"]
-[ext_resource type="Texture2D" uid="uid://cbnq8nqp0hebn" path="res://client/assets/buttons/btn-lg-yellow.png" id="6_mprig"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_6c2gy"]
 font = ExtResource("2_cs1pr")
@@ -14,12 +12,6 @@ font_color = Color(0.9490196, 0.78039217, 0.36078432, 1)
 outline_size = 19
 outline_color = Color(0, 0, 0, 1)
 shadow_size = 9
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mprig"]
-texture = ExtResource("5_jlk3i")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uaicx"]
-texture = ExtResource("6_mprig")
 
 [node name="SplashScreen" type="Node2D" unique_id=615202200]
 script = ExtResource("1_6c2gy")
@@ -63,8 +55,6 @@ alignment = 1
 layout_mode = 2
 size_flags_vertical = 3
 theme = ExtResource("4_pypgr")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_mprig")
-theme_override_styles/hover = SubResource("StyleBoxTexture_uaicx")
 text = "Create an account"
 
 [node name="BtnLogin" type="Button" parent="VBoxContainer" unique_id=1270162039]
