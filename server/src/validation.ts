@@ -56,11 +56,17 @@ export const MAX_DORM_ITEMS = 100;
 // Layer order (z) must match the clamp in client/dorm/dorm_room.gd.
 export const MIN_ITEM_Z = -100;
 export const MAX_ITEM_Z = 100;
+// An item's angle in degrees (#28). The client keeps it in this range too (wrapf in client/dorm/placed_item.gd).
+export const MIN_ROTATION = -180;
+export const MAX_ROTATION = 180;
 
 // Catalog item's limits, as dorm.ts loads them from item_catalog.
-export type CatalogLimits = { starterQty: number; minScale: number; maxScale: number };
+// name is optional: it's only used to say which items are over their copies in the error message.
+export type CatalogLimits = { starterQty: number; minScale: number; maxScale: number; name?: string };
 // Saved layout for dorm items
-export type DormItem = { itemId: number; x: number; y: number; z: number; scale: number };
+export type DormItem = {
+    itemId: number; x: number; y: number; z: number; scale: number; rotation: number; flipped: boolean
+};
 
 // Checks dorm layout sent by the client. Returns layout, or an error message
 export function checkDormLayout(items: unknown, catalog: Map<number, CatalogLimits>):
@@ -72,6 +78,10 @@ export function checkDormLayout(items: unknown, catalog: Map<number, CatalogLimi
     for (const raw of items) {
         if (typeof raw !== "object" || raw === null) return { error: "Invalid item." };
         const { itemId, x, y, z, scale } = raw as Record<string, unknown>;
+        // A missing rotation counts as 0, so a client from before #28 can still save.
+        const rotation = (raw as Record<string, unknown>).rotation ?? 0;
+        // Same for flipped (mirrored left to right): missing means not flipped.
+        const flipped = (raw as Record<string, unknown>).flipped ?? false;
         const limits = Number.isInteger(itemId) ? catalog.get(itemId as number) : undefined;
         if (!limits) return { error: "Unknown item." };
         if (typeof x !== "number" || typeof y !== "number" || !Number.isFinite(x) || !Number.isFinite(y)
@@ -84,10 +94,20 @@ export function checkDormLayout(items: unknown, catalog: Map<number, CatalogLimi
         if (!Number.isInteger(z) || (z as number) < MIN_ITEM_Z || (z as number) > MAX_ITEM_Z) {
             return { error: "Invalid layer order." };
         }
-        const copies = (placed.get(itemId as number) ?? 0) + 1;
-        if (copies > limits.starterQty) return { error: "You placed more copies of an item than you own." };
-        placed.set(itemId as number, copies);
-        layout.push({ itemId: itemId as number, x, y, z: z as number, scale });
+        if (typeof rotation !== "number" || !Number.isFinite(rotation)
+            || rotation < MIN_ROTATION || rotation > MAX_ROTATION) {
+            return { error: "Invalid rotation." };
+        }
+        if (typeof flipped !== "boolean") return { error: "Invalid flip." };
+        placed.set(itemId as number, (placed.get(itemId as number) ?? 0) + 1);
+        layout.push({ itemId: itemId as number, x, y, z: z as number, scale, rotation, flipped });
     }
+    // Copies are checked after counting
+    const over: string[] = [];
+    for (const [itemId, copies] of placed) {
+        const limits = catalog.get(itemId)!;
+        if (copies > limits.starterQty) over.push(`${limits.name ?? `Item ${itemId}`} (${copies} of ${limits.starterQty})`);
+    }
+    if (over.length > 0) return { error: `You placed more copies than you own: ${over.join(", ")}.` };
     return { layout };
 }

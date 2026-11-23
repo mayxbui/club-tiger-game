@@ -8,10 +8,12 @@
 //   server -> sender   dorm_state         {ownerId, ownerName, canEdit, items: [PlacedItem], you: {x, y},
 //                                          catalog?: [CatalogItem]}   catalog only for the owner
 //   server -> sender   enter_dorm_result  {success: false, error}   couldn't enter (not friends, no such player)
-//   client -> server   save_dorm          {items: [{itemId, x, y, z, scale}]}   the whole layout, owner only
+//   client -> server   save_dorm          {items: [{itemId, x, y, z, scale, rotation, flipped}]}   the whole layout,
+//                                          owner only
 //   server -> sender   save_dorm_result   {success, error?, items?}
 //   server -> visitors dorm_updated       {items: [PlacedItem]}   everyone else in the dorm sees the new layout
-//   PlacedItem  = {itemId, spriteKey, x, y, z, scale}
+//   PlacedItem  = {itemId, spriteKey, x, y, z, scale, rotation, flipped}   rotation in degrees, -180..180 (#28);
+//                 flipped = mirrored left to right
 //   CatalogItem = {itemId, name, category, spriteKey, minScale, maxScale, owned}   owned = copies the player has
 //   Entering a dorm also sends world_state (world.ts): the players already in that dorm.
 
@@ -58,12 +60,13 @@ async function dormIdOf(ownerId: number): Promise<number> {
 // Loads the items placed in a dorm, back to front (z, then the order they were saved in).
 async function loadItems(dormId: number) {
     const result = await pool.query(
-        `SELECT di.item_id, ic.sprite_key, di.x, di.y, di.z, di.scale FROM dorm_items di
+        `SELECT di.item_id, ic.sprite_key, di.x, di.y, di.z, di.scale, di.rotation, di.flipped FROM dorm_items di
         JOIN item_catalog ic ON ic.id = di.item_id WHERE di.dorm_id = $1 ORDER BY di.z, di.id`,
         [dormId]
     );
     return result.rows.map((row) => ({
-        itemId: row.item_id, spriteKey: row.sprite_key, x: row.x, y: row.y, z: row.z, scale: row.scale
+        itemId: row.item_id, spriteKey: row.sprite_key, x: row.x, y: row.y, z: row.z, scale: row.scale,
+        rotation: row.rotation, flipped: row.flipped
     }));
 }
 
@@ -126,8 +129,9 @@ export async function saveDorm(socket: WebSocket, userId: number, items: unknown
         await client.query(`DELETE FROM dorm_items WHERE dorm_id = $1`, [dormId]);
         for (const item of checked.layout) {
             await client.query(
-                `INSERT INTO dorm_items (dorm_id, item_id, x, y, z, scale) VALUES ($1, $2, $3, $4, $5, $6)`,
-                [dormId, item.itemId, item.x, item.y, item.z, item.scale]
+                `INSERT INTO dorm_items (dorm_id, item_id, x, y, z, scale, rotation, flipped)
+                VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
+                [dormId, item.itemId, item.x, item.y, item.z, item.scale, item.rotation, item.flipped]
             );
         }
         await client.query(`UPDATE dorms SET updated_at = now() WHERE id = $1`, [dormId]);
