@@ -2,8 +2,8 @@ class_name Hud
 extends CanvasLayer
 
 # The on-screen layout every room shares (the map and every dorm): Logout top left, the player-card button top right,
-# the chat box bottom center, and the room buttons bottom right (BtnPlace = "My Dorm" / "Map", BtnEdit = the dorm
-# owner's pencil). It also holds both cards. The room (room.gd) listens to place_pressed / edit_pressed and draws chat
+# the chat box bottom center, and the room buttons bottom right (BtnPlace = "My Dorm" on the map; dorms hide it and
+# leave from their door instead, BtnEdit = the dorm owner's pencil). It also holds both cards. The room (room.gd) listens to place_pressed / edit_pressed and draws chat
 # bubbles; the HUD sends chat and shows the red notice when a message is rejected.
 #
 # Server side (chat.ts):

@@ -25,6 +25,16 @@ theme = ExtResource("2_base")
 theme_override_font_sizes/font_size = 25
 text = "Remove"
 
+[node name="BtnFlip" type="Button" parent="Toolbar" unique_id=1581446027]
+custom_minimum_size = Vector2(120, 44)
+custom_maximum_size = Vector2(160, -1)
+layout_mode = 2
+tooltip_text = "Flip left to right"
+focus_mode = 0
+theme = ExtResource("3_yellow")
+theme_override_font_sizes/font_size = 25
+text = "Flip"
+
 [node name="BtnUp" type="Button" parent="Toolbar" unique_id=1953531932]
 custom_minimum_size = Vector2(120, 44)
 custom_maximum_size = Vector2(160, -1)
@@ -46,5 +56,6 @@ theme_override_font_sizes/font_size = 25
 text = "Down"
 
 [connection signal="pressed" from="Toolbar/BtnRemove" to="." method="_on_btn_remove_pressed"]
+[connection signal="pressed" from="Toolbar/BtnFlip" to="." method="_on_btn_flip_pressed"]
 [connection signal="pressed" from="Toolbar/BtnUp" to="." method="_on_btn_up_pressed"]
 [connection signal="pressed" from="Toolbar/BtnDown" to="." method="_on_btn_down_pressed"]
