@@ -1,9 +1,10 @@
 class_name ItemBelt
-extends PanelContainer
+extends Control
 
 # The bar along the bottom of the screen in a dorm's edit mode: a search box on the left, category tabs (text
 # placeholders until they get sprites), a scrolling row of item boxes (item_slot.tscn), and Save / Cancel on the right.
-# It only shows things and reports clicks; dorm_room.gd places items and talks to the server.
+# The arrow tab above its right end (BtnToggle, text until it gets a sprite) slides the bar down out of the way and back
+# up. It only shows things and reports clicks; dorm_room.gd places items and talks to the server.
 
 # A box was clicked while copies of its item are left.
 signal item_chosen(item_id: int)
@@ -13,16 +14,25 @@ signal cancel_pressed
 const SLOT_SCENE := preload("res://client/dorm/item_slot.tscn")
 # How close a misspelled search must be to a name (or one word of it) to still match, from 0 to 1.
 const SIMILAR_ENOUGH := 0.5
+# How long the bar takes to slide down or up, in seconds, and the bar's height (offset_top = -BELT_HEIGHT in
+# item_belt.tscn).
+const FOLD_TIME := 0.25
+const BELT_HEIGHT := 250.0
 
 var _category := "all"
 var _query := ""
 var _slots: Array[ItemSlot] = []
+# True while the bar is slid down (only the arrow tab shows).
+var _folded := false
+var _fold_tween: Tween
 
-@onready var search_bar: LineEdit = $HBox/Left/SearchBar
-@onready var label_notice: Label = $HBox/Left/LabelNotice
-@onready var slots_row: HBoxContainer = $HBox/Middle/Scroll/Slots
-@onready var label_empty: Label = $HBox/Left/LabelEmpty
-@onready var btn_save: Button = $HBox/Right/BtnSave
+@onready var search_bar: LineEdit = $Panel/HBox/Left/SearchBar
+@onready var label_notice: Label = $Panel/HBox/Left/LabelNotice
+@onready var slots_row: HBoxContainer = $Panel/HBox/Middle/Scroll/Slots
+@onready var label_empty: Label = $Panel/HBox/Left/LabelEmpty
+@onready var btn_save: Button = $Panel/HBox/Right/BtnSave
+@onready var btn_all: Button = $Panel/HBox/Middle/Tabs/BtnAll
+@onready var btn_toggle: Button = $BtnToggle
 
 
 # --- Public ---
@@ -47,13 +57,33 @@ func set_counts(left: Dictionary) -> void:
 		slot.set_left(int(left.get(slot.item_id, 0)))
 
 
-# Clears the search and goes back to the All tab (when edit mode opens).
+# Clears the search, goes back to the All tab and slides the bar up (when edit mode opens).
 func reset_filter() -> void:
 	search_bar.clear()
 	_query = ""
 	_category = "all"
-	$HBox/Middle/Tabs/BtnAll.button_pressed = true
+	btn_all.button_pressed = true
 	_apply_filter()
+	set_folded(false, false)
+
+
+# Slides the bar down (folded: only the arrow tab stays on screen, so items under it can be clicked) or back up.
+# animate = false jumps straight there.
+func set_folded(folded: bool, animate: bool = true) -> void:
+	_folded = folded
+	btn_toggle.text = "▲" if folded else "▼"
+	btn_toggle.tooltip_text = "Show items" if folded else "Hide items"
+	var height := BELT_HEIGHT
+	var top := 0.0 if folded else -height
+	if _fold_tween:
+		_fold_tween.kill()
+	if not animate:
+		offset_top = top
+		offset_bottom = top + height
+		return
+	_fold_tween = create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_fold_tween.tween_property(self, "offset_top", top, FOLD_TIME)
+	_fold_tween.tween_property(self, "offset_bottom", top + height, FOLD_TIME)
 
 
 # Shows a short message under the search box (the server's error, "Saving...").
@@ -88,6 +118,11 @@ func _on_btn_save_pressed() -> void:
 # Cancel puts back the last saved layout (dorm_room.gd).
 func _on_btn_cancel_pressed() -> void:
 	cancel_pressed.emit()
+
+
+# The arrow tab slides the bar down or back up.
+func _on_btn_toggle_pressed() -> void:
+	set_folded(not _folded)
 
 
 # --- Helpers ---
