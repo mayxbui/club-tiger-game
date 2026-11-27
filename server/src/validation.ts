@@ -6,16 +6,20 @@ import { findBlockedPhrase } from "./chatFilter.js";
 // 3-20 letters, numbers or underscores. Same rule as USERNAME_PATTERN in client/auth/create_account.gd.
 const USERNAME_PATTERN = /^[A-Za-z0-9_]{3,20}$/;
 
-// Must match the list sizes in client/player/character_presets.gd (SKIN, HAIR, EYES)
+// Must match the list sizes in client/player/character_presets.gd (SKIN, HAIR, EYES, TOPS, BOTTOMS)
 export const SKIN_COUNT = 4;
 export const HAIR_COUNT = 6;
 export const EYES_COUNT = 5;
+export const TOP_COUNT = 1;
+export const BOTTOM_COUNT = 1;
 
-// The character options a player picked, each saved as a number (top and bottom come next checkpoint)
+// The character options a player picked, each saved as a number
 export type CharacterSelection = {
     skin?: number;
     hair?: number;
     eyes?: number;
+    top?: number;
+    bottom?: number;
 };
 
 // Returns an error message for a bad username, or null if it's fine. Runs the chat filter too, and again with digits
@@ -46,6 +50,8 @@ export function checkCharacter(character: unknown): string | null {
     if (c.skin !== undefined && !inRange(c.skin, SKIN_COUNT)) return "Invalid skin selection.";
     if (c.hair !== undefined && !inRange(c.hair, HAIR_COUNT)) return "Invalid hair selection.";
     if (c.eyes !== undefined && !inRange(c.eyes, EYES_COUNT)) return "Invalid eyes selection.";
+    if (c.top !== undefined && !inRange(c.top, TOP_COUNT)) return "Invalid top selection.";
+    if (c.bottom !== undefined && !inRange(c.bottom, BOTTOM_COUNT)) return "Invalid bottom selection.";
     return null;
 }
 

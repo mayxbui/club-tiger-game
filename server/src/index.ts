@@ -71,7 +71,7 @@ const resetRequests = new Map<WebSocket, number[]>();
 // Looks up a user's username and saved character options, and throws if the user doesn't exist
 const getUserProfile = async (userId: number) => {
     const result = await pool.query(
-        `SELECT u.username, c.skin, c.hair, c.eyes FROM users u
+        `SELECT u.username, c.skin, c.hair, c.eyes, c.top, c.bottom FROM users u
         LEFT JOIN characters c ON c.user_id = u.id WHERE u.id = $1`,
         [userId]
     );
@@ -140,7 +140,7 @@ wsServer.on("connection", (socket) => {
                             type: "resume_session_result", 
                                 success: true, userId: userId, 
                                 username: profile.username, 
-                                character:{skin: profile.skin, hair: profile.hair, eyes: profile.eyes} // TODO: next checkpoint: top: profile.top, bottom: profile.bottom
+                                character:{skin: profile.skin, hair: profile.hair, eyes: profile.eyes, top: profile.top ?? 0, bottom: profile.bottom ?? 0}
                             });                        
                         } else {
                             send(socket, {

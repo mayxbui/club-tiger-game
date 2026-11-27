@@ -5,7 +5,6 @@ import { randomBytes, randomInt } from "crypto";
 import { readFile } from "fs/promises";
 import nodemailer from "nodemailer";
 import { checkUsername, checkCharacter, type CharacterSelection } from "./validation.js";
-
 export type { CharacterSelection };
 
 // Same rule as the email_type domain in schema.sql
@@ -14,8 +13,6 @@ const SALT_ROUND = 10;
 const MAX_PASSWORD_LENGTH = 72;
 
 // The option counts (SKIN_COUNT, ...) and the CharacterSelection type live in validation.ts.
-// const TOP_COUNT = 8;
-// const BOTTOM_COUNT = 8;
 
 const RESET_COOLDOWN = 60*1000;     // limit 1 minute
 const MAX_RESET_ATTEMPTS = 5;
@@ -33,7 +30,7 @@ export async function createAccount(
     username: string,
     email: string,
     password: string,
-    characters: CharacterSelection = {skin: 0, hair: 0, eyes: 0}    // add top and bottom here
+    characters: CharacterSelection = {skin: 0, hair: 0, eyes: 0, top: 0, bottom: 0}
 ): Promise<AuthResult>{
     // Validate username, email, and password (they come from the client's JSON, so check they're strings first)
     if (typeof username !== "string" || typeof email !== "string" || typeof password !== "string") {
@@ -71,30 +68,6 @@ export async function createAccount(
         };
     }
 
-    // TODO: Next checkpoint : To finish top/bottom:
-    // 1. Add TOP_COUNT / BOTTOM_COUNT and top?/bottom? to CharacterSelection in validation.ts, and check them in
-    //    checkCharacter there (then the commented checks below can be deleted).
-    // 2. Add top and bottom to the INSERT INTO characters below ($5, $6 with characters.top ?? 0, characters.bottom ?? 0);
-    //    the characters table already has both columns.
-    // 3. SELECT c.top, c.bottom in login() and getUserProfile() (index.ts), and send them in resume_session_result.
-    // FIX (before you uncomment these two checks): they're missing the parentheses that skin/hair/eyes have above.
-    //   `&&` binds tighter than `||`, so `undefined !== undefined && ... || characters.top < 0 || ...` still runs the
-    //   range checks when top is missing, and TypeScript rejects `characters.top < 0` on a possibly-undefined value.
-    //   Write it like the skin check:
-    //     characters.top !== undefined && (!Number.isInteger(characters.top) || characters.top < 0 || characters.top >= TOP_COUNT)
-    // if (characters.top !== undefined && !Number.isInteger(characters.top) || characters.top < 0 || characters.top >= TOP_COUNT) {
-    //     return {
-    //         success: false,
-    //         error: "Invalid top selection."
-    //     };
-    // }
-    // if (characters.bottom !== undefined && !Number.isInteger(characters.bottom) || characters.bottom < 0 || characters.bottom >= BOTTOM_COUNT) {
-    //     return {
-    //         success: false,
-    //         error: "Invalid bottom selection."
-    //     };
-    // }
-
     // Connect to the database and hash the password
     const client = await pool.connect();
     const passwordHash = await bcrypt.hash(password, SALT_ROUND);
@@ -110,9 +83,10 @@ export async function createAccount(
         );
         const row = result.rows[0];
         await client.query(
-            `INSERT INTO characters (user_id, skin, hair, eyes)
-            VALUES($1, $2, $3, $4)`,
-            [row.id, characters.skin ?? 0, characters.hair ?? 0, characters.eyes ?? 0]
+            `INSERT INTO characters (user_id, skin, hair, eyes, top, bottom)
+            VALUES($1, $2, $3, $4, $5, $6)`,
+            [row.id, characters.skin ?? 0, characters.hair ?? 0, characters.eyes ?? 0,
+                characters.top ?? 0, characters.bottom ?? 0]
         );
         // Every account gets its (empty) dorm in the same transaction, since dorms is 1:1 with users.
         await client.query(
@@ -179,7 +153,7 @@ export async function login(
     }
     // Look up the user and their saved character in one query. Usernames are unique ignoring capitals, so sign-in ignores them too
     const result = await pool.query(
-        `SELECT u.id, u.username, u.password_hashed, c.skin, c.hair, c.eyes FROM users u
+        `SELECT u.id, u.username, u.password_hashed, c.skin, c.hair, c.eyes, c.top, c.bottom FROM users u
         LEFT JOIN characters c ON c.user_id = u.id
         WHERE lower(u.username) = lower($1) OR u.email = lower($1)`,
         [username.trim()]
@@ -208,9 +182,9 @@ export async function login(
         character: {
             skin: row.skin ?? 0,
             hair: row.hair ?? 0,
-            eyes: row.eyes ?? 0
-            // top: row.top ?? 0,
-            // bottom: row.bottom ?? 0
+            eyes: row.eyes ?? 0,
+            top: row.top ?? 0,
+            bottom: row.bottom ?? 0
         }
     }    
 }

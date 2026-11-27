@@ -12,7 +12,7 @@
 //   Every message stays inside the sender's room: players on the map and in a dorm never see each other.
 //   Players in a block with each other (#9) never get each other's messages: they don't see each other at all.
 //   setBlocked sends them player_left / player_joined when a block starts or ends while both are in one room.
-//   PlayerInfo = {userId, username, character: {skin, hair, eyes}, x, y, toX, toY}
+//   PlayerInfo = {userId, username, character: {skin, hair, eyes, top, bottom}, x, y, toX, toY}
 
 import { WebSocket } from "ws";
 import { forgetChatUser } from "./chat.js";
@@ -29,9 +29,11 @@ const MAX_MOVES_PER_SECOND = 10;
 
 export const MAP_ROOM = "map";
 
-type Character = { skin: number; hair: number; eyes: number };
+
+type Character = { skin: number; hair: number; eyes: number; top: number; bottom: number };
 type Bounds = { minX: number; maxX: number; minY: number; maxY: number };
-type Profile = { username: string; skin: number | null; hair: number | null; eyes: number | null };
+type Profile = { username: string; skin: number | null; hair: number | null; eyes: number | null;
+                 top: number | null; bottom: number | null };
 type WorldPlayer = {
     socket: WebSocket; username: string; character: Character;
     room: string;
@@ -124,7 +126,10 @@ function enterRoom(socket: WebSocket, userId: number, profile: Profile, room: st
         socket,
         username: profile.username,
         // getUserProfile does a LEFT JOIN: users without a characters row get option 0.
-        character: { skin: profile.skin ?? 0, hair: profile.hair ?? 0, eyes: profile.eyes ?? 0 },
+        character: {
+            skin: profile.skin ?? 0, hair: profile.hair ?? 0, eyes: profile.eyes ?? 0,
+            top: profile.top ?? 0, bottom: profile.bottom ?? 0
+        },
         room,
         fromX: x, fromY: y, toX: x, toY: y,
         movedAt: Date.now(),

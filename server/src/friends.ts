@@ -193,9 +193,10 @@ export async function respondToRequest(socket: WebSocket, userId: number, reques
 
 }
 
-// Turns a row's skin/hair/eyes columns into the character object the client draws (0 if the row has none).
-function characterOf(row: { skin: number | null; hair: number | null; eyes: number | null }) {
-    return { skin: row.skin ?? 0, hair: row.hair ?? 0, eyes: row.eyes ?? 0 };
+// Turns a row's skin/hair/eyes/top/bottom columns into the character object the client draws (0 if the row has none).
+function characterOf(row: { skin: number | null; hair: number | null; eyes: number | null;
+                            top: number | null; bottom: number | null }) {
+    return { skin: row.skin ?? 0, hair: row.hair ?? 0, eyes: row.eyes ?? 0, top: row.top ?? 0, bottom: row.bottom ?? 0 };
 }
 
 // True if the value is a real user id (a positive whole number). Ids come from the client, so they're checked.
@@ -210,7 +211,7 @@ const PAIR = `LEAST(requester_id, addressee_id) = LEAST($1::int, $2::int) AND GR
 // (incoming and outgoing) and the players they blocked.
 export async function getFriendsList(socket: WebSocket, userId: number, findSocket: (id: number) => WebSocket|undefined){
     const result = await pool.query(
-        `SELECT f.id, f.status, f.requester_id, u.id AS other_id, u.username, c.skin, c.hair, c.eyes,
+        `SELECT f.id, f.status, f.requester_id, u.id AS other_id, u.username, c.skin, c.hair, c.eyes, c.top, c.bottom,
             (s.friend_id IS NOT NULL) AS starred
         FROM friendships f JOIN users u ON u.id = CASE
             WHEN f.requester_id=$1 THEN f.addressee_id
@@ -242,7 +243,7 @@ export async function getFriendsList(socket: WebSocket, userId: number, findSock
     }
 
     const blockedRows = await pool.query(
-        `SELECT u.id, u.username, c.skin, c.hair, c.eyes FROM blocks b
+        `SELECT u.id, u.username, c.skin, c.hair, c.eyes, c.top, c.bottom FROM blocks b
         JOIN users u ON u.id = b.blocked_id
         LEFT JOIN characters c ON c.user_id = u.id
         WHERE b.blocker_id = $1 ORDER BY lower(u.username)`,
@@ -395,7 +396,7 @@ export async function searchUsers(socket: WebSocket, userId: number, query: unkn
     // "_" is a wildcard in LIKE, so it's escaped to match a real underscore.
     const prefix = text.toLowerCase().replace(/_/g, "\\_") + "%";
     const result = await pool.query(
-        `SELECT u.id, u.username, c.skin, c.hair, c.eyes,
+        `SELECT u.id, u.username, c.skin, c.hair, c.eyes, c.top, c.bottom,
             EXISTS (SELECT 1 FROM blocks b WHERE b.blocker_id = $1 AND b.blocked_id = u.id) AS blocked_by_me,
             (SELECT f.status FROM friendships f WHERE
                 LEAST(f.requester_id, f.addressee_id) = LEAST($1, u.id)
@@ -425,7 +426,7 @@ export async function getPlayerInfo(socket: WebSocket, userId: number, otherId: 
         return;
     }
     const result = await pool.query(
-        `SELECT u.id, u.username, c.skin, c.hair, c.eyes,
+        `SELECT u.id, u.username, c.skin, c.hair, c.eyes, c.top, c.bottom,
             EXISTS (SELECT 1 FROM blocks b WHERE b.blocker_id = $1 AND b.blocked_id = u.id) AS blocked_by_me,
             (SELECT f.status FROM friendships f WHERE
                 LEAST(f.requester_id, f.addressee_id) = LEAST($1, u.id)
