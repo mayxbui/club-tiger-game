@@ -5,6 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://bq56ud23eulu4" path="res://client/assets/hair/hair1.png" id="3_hair"]
 [ext_resource type="Texture2D" uid="uid://ce45u83ieeoiu" path="res://client/assets/eyes/eye1.png" id="4_eye"]
 
+[ext_resource type="Texture2D" path="res://client/assets/bottoms/bottom0-1.png" id="5_bottom"]
+[ext_resource type="Texture2D" path="res://client/assets/tops/top0-1.png" id="6_top"]
+
 [node name="PlayerSkeleton" type="Control"]
 layout_mode = 3
 anchors_preset = 0
@@ -16,6 +19,12 @@ script = ExtResource("1_skel")
 [node name="Skin" type="Sprite2D" parent="Body"]
 texture = ExtResource("2_skin")
 hframes = 2
+
+[node name="Bottom" type="Sprite2D" parent="Body"]
+texture = ExtResource("5_bottom")
+
+[node name="Top" type="Sprite2D" parent="Body"]
+texture = ExtResource("6_top")
 
 [node name="Hair" type="Sprite2D" parent="Body"]
 position = Vector2(9, -102)

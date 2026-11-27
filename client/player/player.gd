@@ -46,13 +46,13 @@ func _physics_process(delta: float) -> void:
 		step_timer += delta
 		if step_timer >= STEP_SECONDS:
 			step_timer = 0.0
-			skin.frame = WALK_FRAME if skin.frame == IDLE_FRAME else IDLE_FRAME
+			skeleton.set_frame(WALK_FRAME if skin.frame == IDLE_FRAME else IDLE_FRAME)
 		if absf(direction.x)>0.1:
 			body.scale.x = 1 if direction.x > 0 else -1
 	else:
 		moving = false
 		velocity = Vector2.ZERO
-		skin.frame = IDLE_FRAME
+		skeleton.set_frame(IDLE_FRAME)
 		step_timer = 0.0
 	move_and_slide()
 	# Blocked by walls before reaching the target
@@ -75,6 +75,13 @@ func change_hair(id: int) -> void:
 # Shows the chosen eyes.
 func change_eyes(id: int) -> void:
 	skeleton.change_eyes(id)
+
+# Shows the chosen top and bottom (placeholder clothes).
+func change_top(id: int) -> void:
+	skeleton.change_top(id)
+
+func change_bottom(id: int) -> void:
+	skeleton.change_bottom(id)
 
 # Shows a player's name under their character; the map passes Session.username for the local player.
 func set_username(username: String) -> void:
