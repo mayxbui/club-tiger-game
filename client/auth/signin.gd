@@ -16,7 +16,7 @@ func _ready() -> void:
 func _on_message_received(data: Dictionary) -> void:
 	# Server sends type "error" for crashes/malformed messages (e.g. DB failures)
 	if data.get("type") == "error":
-		show_message("Server error: " + str(data.get("error")) + "\n")
+		show_message(str(data.get("error")) + "\n")
 		$BtnLogin.disabled = false
 		return
 	if data.get("type") != "login_result":
@@ -65,7 +65,7 @@ func _on_btn_login_pressed() -> void:
 		return
 
 	if not Network.is_connected_to_server():
-		show_message("Not connected to server yet.\n")
+		show_message("Server is not found.\n")
 		return
 
 	Network.send({

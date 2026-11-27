@@ -114,13 +114,13 @@ func _send(message: Dictionary) -> void:
 	if Network.send(message):
 		$BtnSubmit.disabled = true
 	else:
-		show_message("Not connected to server yet.\n")
+		show_message("Server is not found.\n")
 
 func _on_message_received(data: Dictionary) -> void:
 	match data.get("type"):
 		# Server sends type "error" for crashes/malformed messages (e.g. DB failures); let the player try again
 		"error":
-			show_message("Server error: " + str(data.get("error")) + "\n")
+			show_message(str(data.get("error")) + "\n")
 			$BtnSubmit.disabled = false
 		# Always success (the server never says whether the email has an account), so go on to the code
 		"request_password_reset_result":

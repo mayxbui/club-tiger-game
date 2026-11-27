@@ -6,6 +6,21 @@ var _sprites := []
 var _index := 0
 
 @onready var texture_rect: TextureRect = $HBoxContainer/PanelContainer/TextureRect
+@onready var _box: PanelContainer = $HBoxContainer/PanelContainer
+@onready var _btn_prev: TextureButton = $HBoxContainer/BtnPrev
+@onready var _btn_next: TextureButton = $HBoxContainer/BtnNext
+
+
+# Sizes this selector for where it sits: full size (the create-account screen) or compact (the player card's edit page,
+# which has less room). A selector is a plain Control, so its own minimum size is set to fit the box and both arrows.
+func set_compact(on: bool) -> void:
+	var box := 90.0 if on else 140.0
+	var arrow := 24.0 if on else 32.0
+	_box.custom_minimum_size = Vector2(box, box)
+	_btn_prev.custom_minimum_size = Vector2(arrow, arrow)
+	_btn_next.custom_minimum_size = Vector2(arrow, arrow)
+	custom_minimum_size = Vector2(box + 2.0 * arrow, box)
+
 
 # Loads the option images into this selector and shows option start_index (the first one by default).
 func setup(sprite_textures: Array, start_index := 0) -> void:

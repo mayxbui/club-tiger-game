@@ -4,16 +4,19 @@ extends Control
 signal skin_changed(id: int)
 signal hair_changed(id: int)
 signal eyes_changed(id: int)
-# TODO: (until next checkpoint) add top and bottom
-#      (duplicate SpriteSelector3), add TOPS/BOTTOMS to CharacterPresets, then add them to `selectors`,
-#      `selection`, new signals, and connect those signals in create_account.gd like the other three.
-var selection := {"skin": 0, "hair": 0, "eyes": 0}
+signal top_changed(id: int)
+signal bottom_changed(id: int)
+## On: smaller selector boxes, for the player card's edit page. Off: full size (create-account screen).
+@export var compact := false
+var selection := {"skin": 0, "hair": 0, "eyes": 0, "top": 0, "bottom": 0}
 # True once the selectors have their images (set_selection before that just remembers the choice).
 var _initialized := false
 @onready var selectors := {
-	"skin": $VBoxContainer/SpriteSelector,
-	"hair": $VBoxContainer/SpriteSelector2,
-	"eyes": $VBoxContainer/SpriteSelector3,
+	"skin": $Columns/Column1/SkinGroup/SpriteSelector,
+	"eyes": $Columns/Column1/EyesGroup/SpriteSelector3,
+	"hair": $Columns/Column1/HairGroup/SpriteSelector2,
+	"top": $Columns/Column2/TopGroup/SpriteSelector4,
+	"bottom": $Columns/Column2/BottomGroup/SpriteSelector5,
 }
 
 
@@ -35,11 +38,14 @@ func _initialize_selectors() -> void:
 	var previews = {
 		"skin": skin_preview,
 		"hair": CharacterPresets.HAIR,
-		"eyes": CharacterPresets.EYES
+		"eyes": CharacterPresets.EYES,
+		"top": CharacterPresets.idle_previews(CharacterPresets.TOPS),
+		"bottom": CharacterPresets.idle_previews(CharacterPresets.BOTTOMS),
 	}
 	for i in selectors:
 		var sprite_selector: SpriteSelector = selectors[i]
 		sprite_selector.sprite_changed.connect(_on_sprite_selector_sprite_changed.bind(i))
+		sprite_selector.set_compact(compact)
 		sprite_selector.setup(previews[i], selection[i])
 	_initialized = true
 
@@ -51,6 +57,8 @@ func _on_sprite_selector_sprite_changed(_texture: Texture2D, index: int, key: St
 		"skin": skin_changed.emit(index)
 		"hair": hair_changed.emit(index)
 		"eyes": eyes_changed.emit(index)
+		"top": top_changed.emit(index)
+		"bottom": bottom_changed.emit(index)
 
 # Returns a copy of the current choices, which create_account.gd sends to the server.
 func get_selection() -> Dictionary:
