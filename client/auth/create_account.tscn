@@ -9,10 +9,11 @@
 [ext_resource type="Texture2D" uid="uid://duk1vt1cnm26t" path="res://client/assets/page-card/card-white.png" id="4_sslf2"]
 [ext_resource type="Theme" uid="uid://dfungdn576rvd" path="res://client/assets/sub-theme-2.tres" id="10_lh2gn"]
 [ext_resource type="FontFile" uid="uid://3trnlsdvfrph" path="res://client/assets/fonts/Inter/static/Inter_18pt-Medium.ttf" id="10_s26im"]
+[ext_resource type="Texture2D" uid="uid://fwfua6ak8ly3" path="res://client/assets/buttons/btn-edit-white.png" id="10_va36v"]
 [ext_resource type="Theme" uid="uid://cry0ofe88mrqq" path="res://client/assets/sub-theme.tres" id="13_oiuxh"]
 [ext_resource type="FontFile" uid="uid://yyijoq0wsu80" path="res://client/assets/fonts/Inter/static/Inter_24pt-Medium.ttf" id="13_va36v"]
 [ext_resource type="Theme" uid="uid://1d8kr2ebnkqb" path="res://client/assets/base-theme.tres" id="14_oiuxh"]
-[ext_resource type="LabelSettings" path="res://client/assets/error_label_settings.tres" id="99_error"]
+[ext_resource type="LabelSettings" uid="uid://cl1ykw4tolkrc" path="res://client/assets/error_label_settings.tres" id="99_error"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_uaicx"]
 
@@ -72,24 +73,24 @@ offset_bottom = 888.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_172lf")
 
 [node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/OuterPanel/CharacterPanel" unique_id=1115892499]
-position = Vector2(281.8326, 265.929)
+position = Vector2(186.83261, 265.929)
 scale = Vector2(0.6394422, 0.8109902)
 texture = ExtResource("4_sslf2")
 
 [node name="CharacterCustomizer" parent="CanvasLayer/OuterPanel/CharacterPanel" unique_id=1238502484 instance=ExtResource("3_hxtys")]
 layout_mode = 1
-offset_left = 462.83264
-offset_top = -15.070984
-offset_right = 31.832642
-offset_bottom = -98.070984
+offset_left = 426.0
+offset_top = 11.0
+offset_right = -5.0
+offset_bottom = -161.0
 scale = Vector2(0.9973775, 1)
 
 [node name="InputUsername" type="LineEdit" parent="CanvasLayer/OuterPanel/CharacterPanel" unique_id=1036643844]
 layout_mode = 0
-offset_left = 101.83264
-offset_top = 565.929
-offset_right = 454.83264
-offset_bottom = 638.929
+offset_left = 2.0
+offset_top = 564.0
+offset_right = 324.0
+offset_bottom = 637.0
 theme = ExtResource("10_lh2gn")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_placeholder_color = Color(0.15693116, 0.15693155, 0.15693125, 0.6)
@@ -101,8 +102,13 @@ max_length = 20
 backspace_deletes_composite_character_enabled = true
 clear_button_enabled = true
 
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/OuterPanel/CharacterPanel/InputUsername" unique_id=2005424152]
+position = Vector2(354, 39)
+scale = Vector2(0.40625, 0.40625)
+texture = ExtResource("10_va36v")
+
 [node name="Player" parent="CanvasLayer/OuterPanel/CharacterPanel" unique_id=1571350742 instance=ExtResource("2_cwpj5")]
-position = Vector2(285, 248.99997)
+position = Vector2(190, 248.99997)
 
 [node name="InputEmail" type="LineEdit" parent="CanvasLayer/OuterPanel" unique_id=1315285249]
 layout_mode = 0

@@ -12,6 +12,8 @@ func _ready() -> void:
 	$CanvasLayer/OuterPanel/CharacterPanel/CharacterCustomizer.skin_changed.connect($CanvasLayer/OuterPanel/CharacterPanel/Player.change_skin)
 	$CanvasLayer/OuterPanel/CharacterPanel/CharacterCustomizer.hair_changed.connect($CanvasLayer/OuterPanel/CharacterPanel/Player.change_hair)
 	$CanvasLayer/OuterPanel/CharacterPanel/CharacterCustomizer.eyes_changed.connect($CanvasLayer/OuterPanel/CharacterPanel/Player.change_eyes)
+	$CanvasLayer/OuterPanel/CharacterPanel/CharacterCustomizer.top_changed.connect($CanvasLayer/OuterPanel/CharacterPanel/Player.change_top)
+	$CanvasLayer/OuterPanel/CharacterPanel/CharacterCustomizer.bottom_changed.connect($CanvasLayer/OuterPanel/CharacterPanel/Player.change_bottom)
 
 # Shows message in LabelDebug and restarts TimerDebug, which clears it a few seconds later.
 func show_message(msg: String) -> void:
@@ -22,7 +24,7 @@ func show_message(msg: String) -> void:
 func _on_message_received(data: Dictionary) -> void:
 	# Server sends type "error" for crashes/malformed messages (e.g. DB failures); re-enable the buttons so the player can retry.
 	if data.get("type") == "error":
-		show_message("Server error: " + str(data.get("error"))+ "\n")
+		show_message(str(data.get("error"))+ "\n")
 		$CanvasLayer/OuterPanel/BtnCreate.disabled = false
 		$CanvasLayer/OuterPanel/BtnBack.disabled = false
 		return
@@ -40,7 +42,7 @@ func _on_message_received(data: Dictionary) -> void:
 		Session.character = $CanvasLayer/OuterPanel/CharacterPanel/CharacterCustomizer.get_selection()
 		get_tree().change_scene_to_file("res://client/map/world_map.tscn")
 	else:
-		show_message("Error: " + str(data.get("error")) + "\n")
+		show_message(str(data.get("error")) + "\n")
 		$CanvasLayer/OuterPanel/InputPassword.clear()
 
 
@@ -68,10 +70,9 @@ func _on_btn_create_pressed() -> void:
 		show_message(validation_err + "\n")
 		return
 	if not Network.is_connected_to_server():
-		show_message("Not connected to server yet.\n")
+		show_message("Server is not found.\n")
 		return
-	# Next checkpoint: once the customizer has top and bottom (see the TODO at the top of
-	# character_customizer.gd), get_selection() will include them too.
+	# {skin, hair, eyes, top, bottom}
 	var character = $CanvasLayer/OuterPanel/CharacterPanel/CharacterCustomizer.get_selection()
 
 	Network.send({

@@ -14,7 +14,7 @@ const USERNAME_RULE := "^[A-Za-z0-9_]{3,20}$"
 const USERNAME_HINT := "Username must be 3 to 20 letters, numbers, or underscores."
 
 # The look and name being edited (Session keeps the saved ones until Save succeeds).
-var _draft_character := {"skin": 0, "hair": 0, "eyes": 0}
+var _draft_character := {"skin": 0, "hair": 0, "eyes": 0, "top": 0, "bottom": 0}
 var _draft_username := ""
 var _username_check := RegEx.new()
 # True while the name box can be typed in (after the pencil was clicked).
@@ -35,6 +35,8 @@ func _ready() -> void:
 	customizer.skin_changed.connect(func(id): _set_part("skin", id))
 	customizer.hair_changed.connect(func(id): _set_part("hair", id))
 	customizer.eyes_changed.connect(func(id): _set_part("eyes", id))
+	customizer.top_changed.connect(func(id): _set_part("top", id))
+	customizer.bottom_changed.connect(func(id): _set_part("bottom", id))
 	reset()
 
 
@@ -146,4 +148,6 @@ func _saved_character() -> Dictionary:
 		"skin": int(Session.character.get("skin", 0)),
 		"hair": int(Session.character.get("hair", 0)),
 		"eyes": int(Session.character.get("eyes", 0)),
+		"top": int(Session.character.get("top", 0)),
+		"bottom": int(Session.character.get("bottom", 0)),
 	}

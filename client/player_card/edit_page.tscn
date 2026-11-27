@@ -34,16 +34,20 @@ size_flags_vertical = 3
 theme_override_constants/separation = 20
 
 [node name="Preview" parent="VBox/Content" unique_id=841646092 instance=ExtResource("3_skel")]
-custom_minimum_size = Vector2(220, 300)
+custom_minimum_size = Vector2(180, 0)
+custom_maximum_size = Vector2(-1, 400)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(0, 0.15)
 fit_to_size = true
 
 [node name="CharacterCustomizer" parent="VBox/Content" unique_id=903073110 instance=ExtResource("4_custom")]
-custom_minimum_size = Vector2(300, 420)
+custom_minimum_size = Vector2(350, 450)
 layout_mode = 2
 size_flags_horizontal = 3
+compact = true
 
 [node name="NameRow" type="HBoxContainer" parent="VBox" unique_id=6193747]
 layout_mode = 2
