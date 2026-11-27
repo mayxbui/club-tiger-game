@@ -197,7 +197,7 @@ wsServer.on("connection", (socket) => {
                         break;
                     }
                     // Players in a block with this one are hidden from them on the map.
-                    joinWorld(socket, userId, await getUserProfile(userId), message.x, message.y, await blockedWith(userId));
+                    joinWorld(socket, userId, await getUserProfile(userId), message.mapId, message.x, message.y, await blockedWith(userId));
                     break;
                 }
 

@@ -2,34 +2,29 @@
 
 [ext_resource type="Script" uid="uid://c1ymvras8nhic" path="res://client/map/world_map.gd" id="1_vmchv"]
 [ext_resource type="PackedScene" uid="uid://dhd56c0gjjps" path="res://client/player/player.tscn" id="2_qgng5"]
-[ext_resource type="Texture2D" uid="uid://bmrcebtjcea1t" path="res://client/assets/backgrounds/main-map.png" id="2_w48n2"]
+[ext_resource type="Texture2D" path="res://client/assets/backgrounds/east-college.png" id="2_w48n2"]
 [ext_resource type="PackedScene" uid="uid://dcmy3jrqo14g6" path="res://client/ui/hud.tscn" id="3_hud"]
 
 [node name="WorldMap" type="Node2D" unique_id=38426788]
-position = Vector2(207, 223)
 script = ExtResource("1_vmchv")
 
 [node name="Map" type="Sprite2D" parent="." unique_id=1215983187]
-position = Vector2(-207, -223)
-scale = Vector2(1.8769531, 1.6119792)
 texture = ExtResource("2_w48n2")
 centered = false
-metadata/_edit_group_ = true
+
+[node name="Exits" type="Node2D" parent="."]
 
 [node name="Players" type="Node2D" parent="." unique_id=1332202207]
 y_sort_enabled = true
 metadata/_edit_lock_ = true
 
 [node name="Player" parent="Players" unique_id=1159748652 instance=ExtResource("2_qgng5")]
-position = Vector2(1671, 686)
+position = Vector2(960, 900)
 scale = Vector2(0.4, 0.4)
 
 [node name="Walkable" type="Polygon2D" parent="." unique_id=1728480272]
 visible = false
-position = Vector2(-173.7699, -161.97867)
-scale = Vector2(1.6150519, 1.5106708)
-polygon = PackedVector2Array(-2, -2, -1, 654, 572.10284, 652.5102, 1153, 651, 1154, -1, 577.7418, -1.4985352)
-uv = PackedVector2Array(-2, -2, -1, 654, 1153, 651, 1150, 2)
+polygon = PackedVector2Array(60, 130, 1860, 130, 1860, 980, 60, 980)
 
 [node name="HUD" parent="." unique_id=1727567885 instance=ExtResource("3_hud")]
 

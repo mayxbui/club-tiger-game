@@ -1,8 +1,9 @@
-// Rooms players walk around in: the campus map ("map") and each player's dorm ("dorm:<ownerId>"). index.ts checks
+// Rooms players walk around in: the campus maps ("map:<mapId>") and each player's dorm ("dorm:<ownerId>"). index.ts checks
 // who the socket belongs to and calls joinWorld / movePlayer / leaveWorld; dorm.ts calls joinDorm.
 // Everything here is PRIVATE: This file must never import from index.ts
 //
-//   client -> server  join_world     {x, y}                  sent when the map opens (and again after a reconnect)
+//   client -> server  join_world     {mapId, x, y}          sent when a map opens (and again after a reconnect)
+//                                    mapId is one of MAP_IDS (client/map/map_data.gd); each map is its own room
 //   client -> server  move           {x, y}                  the point the player clicked (inside their room's bounds)
 //   server -> client  world_state    {players: [PlayerInfo]} reply on joining a room: everyone ELSE in that room
 //   server -> others  player_joined  PlayerInfo
@@ -27,8 +28,14 @@ const DORM_BOUNDS = { minX: 80, maxX: 1680, minY: 600, maxY: 900 };
 const DORM_DOOR = { minX: 80, maxX: 150, y: 640 };
 const MAX_MOVES_PER_SECOND = 10;
 
-export const MAP_ROOM = "map";
+// The campus maps players can walk to; must match the ids in client/map/map_data.gd. Each one is its own room.
+export const MAP_IDS = ["east_college", "ubben", "roy", "hoover", "lilly"];
+const MAP_ROOM_PREFIX = "map:";
 
+// The room name of a campus map, or null if mapId isn't one of MAP_IDS (it comes from the client, so never trust it).
+export function mapRoom(mapId: unknown): string | null {
+    return typeof mapId === "string" && MAP_IDS.includes(mapId) ? MAP_ROOM_PREFIX + mapId : null;
+}
 
 type Character = { skin: number; hair: number; eyes: number; top: number; bottom: number };
 type Bounds = { minX: number; maxX: number; minY: number; maxY: number };
@@ -103,7 +110,8 @@ function broadcastFrom(userId: number, message: unknown, includeSelf: boolean) {
 
 // The walkable area of a room
 function boundsOf(room: string): Bounds {
-    return room === MAP_ROOM ? MAP_BOUNDS : DORM_BOUNDS;
+    // Every campus map shares MAP_BOUNDS; dorms have their own floor.
+    return room.startsWith(MAP_ROOM_PREFIX) ? MAP_BOUNDS : DORM_BOUNDS;
 }
 
 // Check if (x, y) is a real point inside the walkable area -> True
@@ -146,11 +154,13 @@ function enterRoom(socket: WebSocket, userId: number, profile: Profile, room: st
     broadcastFrom(userId, { type: "player_joined", ...playerInfo(userId, player) }, false);
 }
 
-// Puts a player on the campus map at the (x, y) their client picked. hidden = the players is blocked (friends.ts blockedWith)  
-export function joinWorld(socket: WebSocket, userId: number, profile: Profile, x: unknown, y: unknown,
+// Puts a player on a campus map at the (x, y) their client picked. mapId must be one of MAP_IDS, otherwise nothing
+// happens. hidden = the players is blocked (friends.ts blockedWith)
+export function joinWorld(socket: WebSocket, userId: number, profile: Profile, mapId: unknown, x: unknown, y: unknown,
                           hidden: Set<number>): void {
-    if (!isValidPoint(MAP_ROOM, x, y)) return;
-    enterRoom(socket, userId, profile, MAP_ROOM, x as number, y as number, hidden);
+    const room = mapRoom(mapId);
+    if (room === null || !isValidPoint(room, x, y)) return;
+    enterRoom(socket, userId, profile, room, x as number, y as number, hidden);
 }
 
 // Spawn player at a random spot in front of the door

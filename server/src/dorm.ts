@@ -23,7 +23,8 @@ import { joinDorm, dormRoom, broadcastToRoom } from "./world.js";
 import { areFriends, blockedWith } from "./friends.js";
 import { checkDormLayout, type CatalogLimits } from "./validation.js";
 
-type Profile = { username: string; skin: number | null; hair: number | null; eyes: number | null };
+type Profile = { username: string; skin: number | null; hair: number | null; eyes: number | null;
+                 top: number | null; bottom: number | null };
 type CatalogRow = CatalogLimits & { itemId: number; name: string; category: string; spriteKey: string };
 
 // At most 5 saves per 10 seconds per player, so nobody floods the database.
