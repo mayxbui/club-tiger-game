@@ -3,25 +3,15 @@
 [ext_resource type="FontFile" uid="uid://bsalahsy1ev2h" path="res://client/assets/fonts/Ribeye/Ribeye-Regular.ttf" id="1_xt6k1"]
 [ext_resource type="Texture2D" uid="uid://b8hbn8k1ptsyd" path="res://client/assets/buttons/gif-btn/gif-btn-yellow-0.png" id="2_o5mtt"]
 [ext_resource type="Texture2D" uid="uid://bflblrm0x3i06" path="res://client/assets/buttons/gif-btn/gif-btn-yellow-1.png" id="3_lp8ws"]
-[ext_resource type="Texture2D" uid="uid://bor38l5v7t6u0" path="res://client/assets/buttons/gif-btn/gif-btn-yellow-2.png" id="4_5w041"]
 [ext_resource type="Texture2D" uid="uid://4rl1qt50r303" path="res://client/assets/buttons/gif-btn/gif-btn-black-0.png" id="5_n4ybw"]
 [ext_resource type="Texture2D" uid="uid://2brtle7pkv2r" path="res://client/assets/buttons/gif-btn/gif-btn-white-0.png" id="6_nemk6"]
-
-[sub_resource type="AnimatedTexture" id="AnimatedTexture_eejw4"]
-frames = 3
-frame_0/texture = ExtResource("2_o5mtt")
-frame_0/duration = 0.2
-frame_1/texture = ExtResource("3_lp8ws")
-frame_1/duration = 0.2
-frame_2/texture = ExtResource("4_5w041")
-frame_2/duration = 0.2
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cy6u5"]
 content_margin_left = 25.0
 content_margin_top = 12.0
 content_margin_right = 25.0
 content_margin_bottom = 12.0
-texture = SubResource("AnimatedTexture_eejw4")
+texture = ExtResource("2_o5mtt")
 texture_margin_top = 5.0
 texture_margin_bottom = 5.0
 region_rect = Rect2(0, 0, 1450, 365)

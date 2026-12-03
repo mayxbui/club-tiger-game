@@ -15,7 +15,7 @@ const PLAY_AREA := Rect2(EDGE_MARGIN_SIDE, EDGE_MARGIN_TOP, 1920.0 - 2 * EDGE_MA
 # You appear at a random spot along the bottom path.
 const SPAWN_MIN_X := 800.0
 const SPAWN_MAX_X := 1120.0
-const SPAWN_Y := 900.0
+const SPAWN_Y := 880.0
 
 const MAP_EXIT_SCENE := preload("res://client/map/map_exit.tscn")
 

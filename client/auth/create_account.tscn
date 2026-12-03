@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://ck5bp764xt4xi" path="res://client/auth/create_account.gd" id="1_create_account"]
 [ext_resource type="PackedScene" uid="uid://dhd56c0gjjps" path="res://client/player/player.tscn" id="2_cwpj5"]
 [ext_resource type="FontFile" uid="uid://bsalahsy1ev2h" path="res://client/assets/fonts/Ribeye/Ribeye-Regular.ttf" id="2_fjfd6"]
-[ext_resource type="Texture2D" uid="uid://bgx08q40r8jqb" path="res://client/assets/backgrounds/sign_up.png" id="2_iycys"]
+[ext_resource type="Texture2D" uid="uid://bgx08q40r8jqb" path="res://client/assets/ver1/backgrounds/sign_up.png" id="2_iycys"]
 [ext_resource type="PackedScene" uid="uid://csu2nqwhlsixs" path="res://client/player/character_customizer.tscn" id="3_hxtys"]
 [ext_resource type="LabelSettings" uid="uid://bieh15rrbajlw" path="res://client/assets/label_settings.tres" id="3_lh2gn"]
 [ext_resource type="Texture2D" uid="uid://duk1vt1cnm26t" path="res://client/assets/page-card/card-white.png" id="4_sslf2"]
@@ -108,7 +108,7 @@ scale = Vector2(0.46875024, 0.46875024)
 texture = ExtResource("10_va36v")
 
 [node name="Player" parent="CanvasLayer/OuterPanel/CharacterPanel" unique_id=1571350742 instance=ExtResource("2_cwpj5")]
-position = Vector2(190, 248.99997)
+position = Vector2(171, 210)
 scale = Vector2(0.9, 0.9)
 
 [node name="InputEmail" type="LineEdit" parent="CanvasLayer/OuterPanel" unique_id=1315285249]

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c1ymvras8nhic" path="res://client/map/world_map.gd" id="1_vmchv"]
 [ext_resource type="PackedScene" uid="uid://dhd56c0gjjps" path="res://client/player/player.tscn" id="2_qgng5"]
-[ext_resource type="Texture2D" path="res://client/assets/backgrounds/east-college.png" id="2_w48n2"]
+[ext_resource type="Texture2D" uid="uid://ngb257ls1ni3" path="res://client/assets/backgrounds/east-college.png" id="2_w48n2"]
 [ext_resource type="PackedScene" uid="uid://dcmy3jrqo14g6" path="res://client/ui/hud.tscn" id="3_hud"]
 
 [node name="WorldMap" type="Node2D" unique_id=38426788]
@@ -12,7 +12,7 @@ script = ExtResource("1_vmchv")
 texture = ExtResource("2_w48n2")
 centered = false
 
-[node name="Exits" type="Node2D" parent="."]
+[node name="Exits" type="Node2D" parent="." unique_id=431567953]
 
 [node name="Players" type="Node2D" parent="." unique_id=1332202207]
 y_sort_enabled = true

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bwwa8qevp05ef"]
 
 [ext_resource type="Script" uid="uid://c77214uyuxkbb" path="res://client/auth/signin.gd" id="1_signin"]
-[ext_resource type="Texture2D" uid="uid://bgx08q40r8jqb" path="res://client/assets/backgrounds/sign_up.png" id="2_6ndeg"]
+[ext_resource type="Texture2D" uid="uid://c05vbtwgq6fbh" path="res://client/assets/backgrounds/sign_up.png" id="2_6ndeg"]
 [ext_resource type="FontFile" uid="uid://bsalahsy1ev2h" path="res://client/assets/fonts/Ribeye/Ribeye-Regular.ttf" id="2_yyyy5"]
 [ext_resource type="Theme" uid="uid://1d8kr2ebnkqb" path="res://client/assets/base-theme.tres" id="3_j6t6f"]
 [ext_resource type="FontFile" uid="uid://yyijoq0wsu80" path="res://client/assets/fonts/Inter/static/Inter_24pt-Medium.ttf" id="4_uct0n"]

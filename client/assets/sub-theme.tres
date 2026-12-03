@@ -2,9 +2,7 @@
 
 [ext_resource type="FontFile" uid="uid://bsalahsy1ev2h" path="res://client/assets/fonts/Ribeye/Ribeye-Regular.ttf" id="1_nwkwk"]
 [ext_resource type="Texture2D" uid="uid://bsdr0p28fv1f3" path="res://client/assets/buttons/gif-btn-yellow.png" id="2_77bc4"]
-[ext_resource type="Texture2D" uid="uid://bflblrm0x3i06" path="res://client/assets/buttons/gif-btn/gif-btn-yellow-1.png" id="3_fhejr"]
 [ext_resource type="FontFile" uid="uid://yyijoq0wsu80" path="res://client/assets/fonts/Inter/static/Inter_24pt-Medium.ttf" id="4_1numw"]
-[ext_resource type="Texture2D" uid="uid://bor38l5v7t6u0" path="res://client/assets/buttons/gif-btn/gif-btn-yellow-2.png" id="4_dueqt"]
 [ext_resource type="Texture2D" uid="uid://b8hbn8k1ptsyd" path="res://client/assets/buttons/gif-btn/gif-btn-yellow-0.png" id="5_sag3m"]
 [ext_resource type="Texture2D" uid="uid://dgiwjcppvhbik" path="res://client/assets/buttons/gif-btn/gif-btn-white-2.png" id="6_fhejr"]
 [ext_resource type="Texture2D" uid="uid://2brtle7pkv2r" path="res://client/assets/buttons/gif-btn/gif-btn-white-0.png" id="8_fhejr"]
@@ -12,19 +10,10 @@
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pdke5"]
 texture = ExtResource("5_sag3m")
 
-[sub_resource type="AnimatedTexture" id="AnimatedTexture_pdke5"]
-frames = 3
-frame_0/texture = ExtResource("5_sag3m")
-frame_0/duration = 0.2
-frame_1/texture = ExtResource("3_fhejr")
-frame_1/duration = 0.2
-frame_2/texture = ExtResource("4_dueqt")
-frame_2/duration = 0.2
-
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cy6u5"]
 content_margin_left = 25.0
 content_margin_right = 25.0
-texture = SubResource("AnimatedTexture_pdke5")
+texture = ExtResource("5_sag3m")
 texture_margin_top = 5.0
 texture_margin_bottom = 5.0
 region_rect = Rect2(0, 3.400055, 1462, 361.59995)
