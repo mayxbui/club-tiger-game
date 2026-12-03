@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bmrcebtjcea1t"
-path="res://.godot/imported/main-map.png-3033c9b2d9ed6a8e719c356a4a8f3559.ctex"
+uid="uid://bxuyfm4gh0ngg"
+path="res://.godot/imported/hair-5.png-ae16f2ff5df3a4d83d2059916082ed1f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://client/assets/backgrounds/main-map.png"
-dest_files=["res://.godot/imported/main-map.png-3033c9b2d9ed6a8e719c356a4a8f3559.ctex"]
+source_file="res://client/assets/hairs/hair-5.png"
+dest_files=["res://.godot/imported/hair-5.png-ae16f2ff5df3a4d83d2059916082ed1f.ctex"]
 
 [params]
 

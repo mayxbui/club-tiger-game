@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cu83sm1e4xuxi"
-path="res://.godot/imported/eyes_sprite_sheet.png-6f6b84d46654eda08b447efac0e8eb9f.ctex"
+uid="uid://dqh2d5x4pa8y5"
+path="res://.godot/imported/bottom1-2.png-485e497ac4296ac66cecc8faa734eeca.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://client/assets/eyes/eyes_sprite_sheet.png"
-dest_files=["res://.godot/imported/eyes_sprite_sheet.png-6f6b84d46654eda08b447efac0e8eb9f.ctex"]
+source_file="res://client/assets/bottoms/bottom1-2.png"
+dest_files=["res://.godot/imported/bottom1-2.png-485e497ac4296ac66cecc8faa734eeca.ctex"]
 
 [params]
 
