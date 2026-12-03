@@ -8,10 +8,9 @@ signal clicked
 @export var is_local := false
 
 @export var SPEED := 300.0
-# (player_skeleton.tscn). Body is flipped to face left/right, and Skin's frame swaps for walking.
+# (player_skeleton.tscn). Body is flipped to face left/right, and the skin and clothes swap poses for walking.
 @onready var skeleton: PlayerSkeleton = $Skeleton
 @onready var body: Node2D = $Skeleton/Body
-@onready var skin: Sprite2D = $Skeleton/Body/Skin
 
 var click_pos := Vector2.ZERO
 var moving := false
@@ -46,7 +45,7 @@ func _physics_process(delta: float) -> void:
 		step_timer += delta
 		if step_timer >= STEP_SECONDS:
 			step_timer = 0.0
-			skeleton.set_frame(WALK_FRAME if skin.frame == IDLE_FRAME else IDLE_FRAME)
+			skeleton.set_frame(WALK_FRAME if skeleton.frame == IDLE_FRAME else IDLE_FRAME)
 		if absf(direction.x)>0.1:
 			body.scale.x = 1 if direction.x > 0 else -1
 	else:

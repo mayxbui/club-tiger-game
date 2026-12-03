@@ -20,9 +20,9 @@ var _username_check := RegEx.new()
 # True while the name box can be typed in (after the pencil was clicked).
 var _editing_name := false
 
-@onready var preview: PlayerSkeleton = $VBox/Content/Preview
+@onready var preview: PlayerSkeleton = $VBox/Content/Left/Preview
 @onready var customizer = $VBox/Content/CharacterCustomizer
-@onready var input_username: LineEdit = $VBox/NameRow/InputUsername
+@onready var input_username: LineEdit = $VBox/Content/Left/NameRow/InputUsername
 @onready var label_notice: Label = $VBox/LabelNotice
 @onready var btn_save: Button = $VBox/Buttons/BtnSave
 

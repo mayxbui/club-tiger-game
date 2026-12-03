@@ -20,7 +20,7 @@ script = ExtResource("1_edit")
 
 [node name="VBox" type="VBoxContainer" parent="." unique_id=1133811187]
 layout_mode = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 15
 
 [node name="LabelTitle" type="Label" parent="VBox" unique_id=637013707]
 layout_mode = 2
@@ -33,31 +33,28 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 20
 
-[node name="Preview" parent="VBox/Content" unique_id=841646092 instance=ExtResource("3_skel")]
-custom_minimum_size = Vector2(180, 0)
-custom_maximum_size = Vector2(-1, 400)
+[node name="Left" type="VBoxContainer" parent="VBox/Content" unique_id=886368586]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 3
-offset_transform_enabled = true
-offset_transform_position_ratio = Vector2(0, 0.15)
+theme_override_constants/separation = 10
+
+[node name="Preview" parent="VBox/Content/Left" unique_id=841646092 instance=ExtResource("3_skel")]
+custom_maximum_size = Vector2(0, 600)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
 fit_to_size = true
 
-[node name="CharacterCustomizer" parent="VBox/Content" unique_id=903073110 instance=ExtResource("4_custom")]
-custom_minimum_size = Vector2(350, 450)
+[node name="NameRow" type="HBoxContainer" parent="VBox/Content/Left" unique_id=6193747]
 layout_mode = 2
-size_flags_horizontal = 3
-compact = true
-
-[node name="NameRow" type="HBoxContainer" parent="VBox" unique_id=6193747]
-layout_mode = 2
-size_flags_horizontal = 0
+size_flags_vertical = 4
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="InputUsername" type="LineEdit" parent="VBox/NameRow" unique_id=117464681]
-custom_minimum_size = Vector2(300, 56)
+[node name="InputUsername" type="LineEdit" parent="VBox/Content/Left/NameRow" unique_id=117464681]
+custom_minimum_size = Vector2(250, 56)
 layout_mode = 2
+size_flags_horizontal = 3
 theme = ExtResource("6_base")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_uneditable_color = Color(0, 0, 0, 1)
@@ -70,7 +67,7 @@ max_length = 20
 editable = false
 flat = true
 
-[node name="BtnEditName" type="TextureButton" parent="VBox/NameRow" unique_id=1855493621]
+[node name="BtnEditName" type="TextureButton" parent="VBox/Content/Left/NameRow" unique_id=1855493621]
 custom_minimum_size = Vector2(44, 44)
 layout_mode = 2
 size_flags_vertical = 4
@@ -78,6 +75,13 @@ tooltip_text = "Change username"
 texture_normal = ExtResource("7_pencil")
 ignore_texture_size = true
 stretch_mode = 5
+
+[node name="CharacterCustomizer" parent="VBox/Content" unique_id=903073110 instance=ExtResource("4_custom")]
+custom_minimum_size = Vector2(150, 520)
+custom_maximum_size = Vector2(-1, 600)
+layout_mode = 2
+size_flags_horizontal = 3
+compact = true
 
 [node name="LabelNotice" type="Label" parent="VBox" unique_id=282759320]
 layout_mode = 2
@@ -104,7 +108,7 @@ layout_mode = 2
 theme = ExtResource("10_yellow")
 text = "Save"
 
-[connection signal="text_submitted" from="VBox/NameRow/InputUsername" to="." method="_on_input_username_text_submitted"]
-[connection signal="pressed" from="VBox/NameRow/BtnEditName" to="." method="_on_btn_edit_name_pressed"]
+[connection signal="text_submitted" from="VBox/Content/Left/NameRow/InputUsername" to="." method="_on_input_username_text_submitted"]
+[connection signal="pressed" from="VBox/Content/Left/NameRow/BtnEditName" to="." method="_on_btn_edit_name_pressed"]
 [connection signal="pressed" from="VBox/Buttons/BtnCancel" to="." method="_on_btn_cancel_pressed"]
 [connection signal="pressed" from="VBox/Buttons/BtnSave" to="." method="_on_btn_save_pressed"]

@@ -7,9 +7,9 @@ extends Control
 ## On: Body is centered and scaled to fit this Control's size (UI). Off: Body stays at (0, 0) at full size (map).
 @export var fit_to_size := false
 
-# Size and center of the drawing at scale 1 (the skin frame is 227x425, the hair sticks out above it).
-const DRAWING_SIZE := Vector2(240, 440)
-const DRAWING_CENTER := Vector2(0, -5)
+# Size and center of the drawing at scale 1 (every part is drawn on the same 256x512 canvas).
+const DRAWING_SIZE := Vector2(256, 512)
+const DRAWING_CENTER := Vector2(0, 0)
 
 @onready var body: Node2D = $Body
 @onready var skin: Sprite2D = $Body/Skin
@@ -21,8 +21,11 @@ const DRAWING_CENTER := Vector2(0, -5)
 # A character set before this node was ready (e.g. right after instantiate()); drawn in _ready.
 var _pending_character = null
 # The chosen clothing option IDs, kept so set_frame can swap their poses.
+var _skin_id := 0
 var _top_id := 0
 var _bottom_id := 0
+# The pose being shown: 0 = idle, 1 = walking (set_frame changes it).
+var frame := 0
 
 
 # Fits the drawing now and whenever a Container resizes this Control, and draws any character set before ready.
@@ -59,26 +62,28 @@ func apply_character(character: Dictionary) -> void:
 # Shows the chosen top (placeholder clothes), in the pose the skin is in right now.
 func change_top(id: int) -> void:
 	_top_id = id
-	top.texture = CharacterPresets.get_pose(CharacterPresets.TOPS, id, skin.frame)
+	top.texture = CharacterPresets.get_pose(CharacterPresets.TOPS, id, frame)
 
 
 # Shows the chosen bottom (placeholder clothes), in the pose the skin is in right now.
 func change_bottom(id: int) -> void:
 	_bottom_id = id
-	bottom.texture = CharacterPresets.get_pose(CharacterPresets.BOTTOMS, id, skin.frame)
+	bottom.texture = CharacterPresets.get_pose(CharacterPresets.BOTTOMS, id, frame)
 
 
-# Switches the whole character between the idle pose (0) and the walking pose (1): the skin sheet's frame and the
-# matching clothes texture. player.gd calls this while walking.
-func set_frame(frame: int) -> void:
-	skin.frame = frame
+# Switches the whole character between the idle pose (0) and the walking pose (1): the skin, bottom and top textures.
+# player.gd calls this while walking.
+func set_frame(new_frame: int) -> void:
+	frame = new_frame
+	skin.texture = CharacterPresets.get_pose(CharacterPresets.SKIN, _skin_id, frame)
 	top.texture = CharacterPresets.get_pose(CharacterPresets.TOPS, _top_id, frame)
 	bottom.texture = CharacterPresets.get_pose(CharacterPresets.BOTTOMS, _bottom_id, frame)
 
 
-# Shows the chosen skin tone by swapping the skin texture.
+# Shows the chosen skin tone, in the pose the character is in right now.
 func change_skin(id: int) -> void:
-	skin.texture = CharacterPresets.get_texture(CharacterPresets.SKIN, id)
+	_skin_id = id
+	skin.texture = CharacterPresets.get_pose(CharacterPresets.SKIN, id, frame)
 
 
 # Shows the chosen hairstyle by swapping the hair texture.

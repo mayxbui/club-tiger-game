@@ -14,8 +14,8 @@ var _index := 0
 # Sizes this selector for where it sits: full size (the create-account screen) or compact (the player card's edit page,
 # which has less room). A selector is a plain Control, so its own minimum size is set to fit the box and both arrows.
 func set_compact(on: bool) -> void:
-	var box := 90.0 if on else 140.0
-	var arrow := 24.0 if on else 32.0
+	var box := 72.0 if on else 140.0
+	var arrow := 22.0 if on else 32.0
 	_box.custom_minimum_size = Vector2(box, box)
 	_btn_prev.custom_minimum_size = Vector2(arrow, arrow)
 	_btn_next.custom_minimum_size = Vector2(arrow, arrow)
