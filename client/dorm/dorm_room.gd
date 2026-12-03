@@ -23,6 +23,8 @@ const PLAY_AREA := Rect2(80, 600, 1600, 300)
 const PLACED_ITEM_SCENE := preload("res://client/dorm/placed_item.tscn")
 # Where a new item from the belt appears (the middle of the floor), and the layer range the server allows
 # (MIN_ITEM_Z / MAX_ITEM_Z in server/src/validation.ts).
+# Where the exit arrow sits: on the door, pointing left.
+const DOOR_ARROW_POSITION := Vector2(85, 440)
 const NEW_ITEM_POSITION := Vector2(900, 760)
 const MIN_Z := -100
 const MAX_Z := 100
@@ -43,11 +45,14 @@ var _dirty := false
 @onready var items_node: Node2D = $Items
 @onready var belt: ItemBelt = $EditLayer/ItemBelt
 @onready var confirm_dialog: ConfirmDialog = $ConfirmDialog
+@onready var door_exit: MapExit = $DoorExit
 
 
 # Hides your character and the belt until the server says where you are, hides the HUD's Map button (the door is the
-# way out here), then does the shared Room setup (which sends enter_dorm through _join_room).
+# way out here), puts the exit arrow on the door (it leads back to the map you came from), then does the shared Room
+# setup (which sends enter_dorm through _join_room).
 func _ready() -> void:
+	door_exit.setup(Session.current_map_id, 180.0, DOOR_ARROW_POSITION)
 	local_player.visible = false
 	belt.visible = false
 	super()
@@ -143,8 +148,8 @@ func _on_hud_place_pressed() -> void:
 	Session.go_to_map()
 
 
-# The button on the door asks before going back to the map, and warns if the owner has unsaved edits.
-func _on_door_exit_pressed() -> void:
+# The arrow on the door asks before going back to the map, and warns if the owner has unsaved edits.
+func _on_door_exit_pressed(_map_id: String) -> void:
 	var message := "Go back to the map?"
 	if editing and _dirty:
 		message += " Your unsaved changes will be lost."

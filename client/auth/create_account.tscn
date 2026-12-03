@@ -104,11 +104,12 @@ clear_button_enabled = true
 
 [node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/OuterPanel/CharacterPanel/InputUsername" unique_id=2005424152]
 position = Vector2(354, 39)
-scale = Vector2(0.40625, 0.40625)
+scale = Vector2(0.46875024, 0.46875024)
 texture = ExtResource("10_va36v")
 
 [node name="Player" parent="CanvasLayer/OuterPanel/CharacterPanel" unique_id=1571350742 instance=ExtResource("2_cwpj5")]
 position = Vector2(190, 248.99997)
+scale = Vector2(0.9, 0.9)
 
 [node name="InputEmail" type="LineEdit" parent="CanvasLayer/OuterPanel" unique_id=1315285249]
 layout_mode = 0

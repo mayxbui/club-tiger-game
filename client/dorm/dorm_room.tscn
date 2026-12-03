@@ -6,8 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dcmy3jrqo14g6" path="res://client/ui/hud.tscn" id="4_hud"]
 [ext_resource type="PackedScene" uid="uid://xdh68hni2d1j" path="res://client/dorm/item_belt.tscn" id="5_belt"]
 [ext_resource type="PackedScene" uid="uid://bes3uvi0qag3e" path="res://client/ui/confirm_dialog.tscn" id="7_confirm"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tj6xj"]
+[ext_resource type="PackedScene" path="res://client/map/map_exit.tscn" id="8_exit"]
 
 [node name="DormRoom" type="Node2D" unique_id=1622082751]
 script = ExtResource("1_dorm")
@@ -26,16 +25,8 @@ y_sort_enabled = true
 position = Vector2(115, 640)
 scale = Vector2(0.6, 0.6)
 
-[node name="DoorExit" type="Button" parent="." unique_id=1207458813]
-offset_left = 10.0
-offset_top = 409.0
-offset_right = 160.0
-offset_bottom = 471.0
-tooltip_text = "Back to the map"
-focus_mode = 0
-mouse_default_cursor_shape = 2
-theme_override_styles/normal = SubResource("StyleBoxEmpty_tj6xj")
-text = "Leave"
+[node name="DoorExit" parent="." unique_id=1207458813 instance=ExtResource("8_exit")]
+auto_travel = false
 
 [node name="Walkable" type="Polygon2D" parent="." unique_id=833510078]
 visible = false
@@ -50,7 +41,7 @@ place_text = "Map"
 
 [node name="ConfirmDialog" parent="." unique_id=1662917405 instance=ExtResource("7_confirm")]
 
-[connection signal="pressed" from="DoorExit" to="." method="_on_door_exit_pressed"]
+[connection signal="pressed_exit" from="DoorExit" to="." method="_on_door_exit_pressed"]
 [connection signal="edit_pressed" from="HUD" to="." method="_on_hud_edit_pressed"]
 [connection signal="place_pressed" from="HUD" to="." method="_on_hud_place_pressed"]
 [connection signal="cancel_pressed" from="EditLayer/ItemBelt" to="." method="_on_item_belt_cancel_pressed"]
