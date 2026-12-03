@@ -7,11 +7,11 @@ import { findBlockedPhrase } from "./chatFilter.js";
 const USERNAME_PATTERN = /^[A-Za-z0-9_]{3,20}$/;
 
 // Must match the list sizes in client/player/character_presets.gd (SKIN, HAIR, EYES, TOPS, BOTTOMS)
-export const SKIN_COUNT = 4;
-export const HAIR_COUNT = 6;
+export const SKIN_COUNT = 7;
+export const HAIR_COUNT = 5;
 export const EYES_COUNT = 5;
-export const TOP_COUNT = 1;
-export const BOTTOM_COUNT = 1;
+export const TOP_COUNT = 15;
+export const BOTTOM_COUNT = 4;
 
 // The character options a player picked, each saved as a number
 export type CharacterSelection = {
