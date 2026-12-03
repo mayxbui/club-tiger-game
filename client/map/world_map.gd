@@ -60,7 +60,10 @@ func _on_hud_place_pressed() -> void:
 # Sets the background and creates one arrow per exit of Session.current_map_id.
 func _build_map() -> void:
 	var data := MapData.get_map(Session.current_map_id)
-	map_sprite.texture = data["background"]
+	var background: Texture2D = data["background"]
+	map_sprite.texture = background
+	# Backgrounds come in different sizes, so stretch each one to fill the 1920x1080 screen (Map is not centered).
+	map_sprite.scale = Vector2(1920, 1080) / background.get_size()
 	for exit_data in data["exits"]:
 		var map_exit: MapExit = MAP_EXIT_SCENE.instantiate()
 		exits.add_child(map_exit)

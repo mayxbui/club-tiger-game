@@ -1,50 +1,67 @@
 class_name MapExit
 extends Control
 
-# One travel arrow on the edge of a map (world_map.gd builds them from MapData). The arrow is yellow, turns black
-# when hovered or clicked, and shows the name of the map it leads to while hovered. Clicking it travels there.
-# Hover and click signals are connected in map_exit.tscn.
 
-const SIZE := 40.0           # the arrow is drawn in a SIZE x SIZE box (same as map_exit.tscn)
-const LABEL_WIDTH := 520.0   # room for the longest name ("Roy O. West Library")
+signal pressed_exit(map_id: String)
 
-# The id of the map this arrow leads to (set by setup).
+## On: clicking travels straight to the map. Off: only pressed_exit is sent, and whoever listens decides.
+@export var auto_travel := true
+
+const SIZE := 40.0
+const SCREEN_MARGIN := 20.0
 var target_map_id := ""
+var _label_bottom := 0.0
 
 @onready var arrow: TextureButton = $Arrow
 @onready var label: Label = $Label
 
+func _ready() -> void:
+	_label_bottom = label.position.y + label.get_minimum_size().y
+
 
 # --- Public ---
-
-# Puts the arrow at pos (its center), turns it to point at angle degrees (0 = right, see map_data.gd) and gives it
-# the name of the map it leads to. The name sits above the arrow on the screen's inner side, so it is never cut off.
 func setup(map_id: String, angle_degrees: float, pos: Vector2) -> void:
 	target_map_id = map_id
 	position = pos - Vector2(SIZE, SIZE) / 2
 	arrow.rotation_degrees = angle_degrees
 	label.text = MapData.display_name(map_id)
 	label.visible = false
-	if pos.x < 960.0:
-		label.position.x = 0.0
-		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-	else:
-		label.position.x = SIZE - LABEL_WIDTH
-		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_keep_label_on_screen(pos.x)
 
 
 # --- Handlers (connected in map_exit.tscn) ---
 
-# Shows the name while the mouse is over the arrow.
 func _on_arrow_mouse_entered() -> void:
 	label.visible = true
 
-
-# Hides the name when the mouse leaves.
 func _on_arrow_mouse_exited() -> void:
 	label.visible = false
 
-
-# Travels to the map this arrow leads to.
 func _on_arrow_pressed() -> void:
-	Session.travel_to(target_map_id)
+	pressed_exit.emit(target_map_id)
+	if auto_travel:
+		Session.travel_to(target_map_id)
+
+
+# --- Helpers ---
+
+func _keep_label_on_screen(center_x: float) -> void:
+	var screen_width := get_viewport_rect().size.x
+	var origin_x := center_x - SIZE / 2.0
+	var left := origin_x + label.position.x
+	var right := left + label.size.x
+	var fit_left := maxf(left, SCREEN_MARGIN)
+	var fit_right := minf(right, screen_width - SCREEN_MARGIN)
+	if fit_left == left and fit_right == right:
+		return
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.position.x += fit_left - left
+	label.size.x = fit_right - fit_left
+	_grow_label_upward()
+	# The wrapped height is only known after the label has laid itself out, so check again a moment later.
+	await get_tree().process_frame
+	_grow_label_upward()
+
+func _grow_label_upward() -> void:
+	label.size.y = label.get_minimum_size().y
+	label.position.y = _label_bottom - label.size.y

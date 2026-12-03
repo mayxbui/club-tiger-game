@@ -24,11 +24,10 @@ var _pending_character = null
 var _skin_id := 0
 var _top_id := 0
 var _bottom_id := 0
-# The pose being shown: 0 = idle, 1 = walking (set_frame changes it).
+
+# 0 = idle, 1 = walking (change in set_frame)
 var frame := 0
 
-
-# Fits the drawing now and whenever a Container resizes this Control, and draws any character set before ready.
 func _ready() -> void:
 	resized.connect(_fit)
 	_fit()
@@ -45,9 +44,6 @@ func _fit() -> void:
 	body.scale = Vector2(s, s)
 	body.position = size / 2 - DRAWING_CENTER * s
 
-
-# Draws a saved character ({skin, hair, eyes}); JSON numbers arrive as floats, so int() converts them, and missing
-# keys fall back to 0.
 func apply_character(character: Dictionary) -> void:
 	if not is_node_ready():
 		_pending_character = character
@@ -58,39 +54,26 @@ func apply_character(character: Dictionary) -> void:
 	change_top(int(character.get("top", 0)))
 	change_bottom(int(character.get("bottom", 0)))
 
-
-# Shows the chosen top (placeholder clothes), in the pose the skin is in right now.
 func change_top(id: int) -> void:
 	_top_id = id
 	top.texture = CharacterPresets.get_pose(CharacterPresets.TOPS, id, frame)
 
-
-# Shows the chosen bottom (placeholder clothes), in the pose the skin is in right now.
 func change_bottom(id: int) -> void:
 	_bottom_id = id
 	bottom.texture = CharacterPresets.get_pose(CharacterPresets.BOTTOMS, id, frame)
 
-
-# Switches the whole character between the idle pose (0) and the walking pose (1): the skin, bottom and top textures.
-# player.gd calls this while walking.
 func set_frame(new_frame: int) -> void:
 	frame = new_frame
 	skin.texture = CharacterPresets.get_pose(CharacterPresets.SKIN, _skin_id, frame)
 	top.texture = CharacterPresets.get_pose(CharacterPresets.TOPS, _top_id, frame)
 	bottom.texture = CharacterPresets.get_pose(CharacterPresets.BOTTOMS, _bottom_id, frame)
 
-
-# Shows the chosen skin tone, in the pose the character is in right now.
 func change_skin(id: int) -> void:
 	_skin_id = id
 	skin.texture = CharacterPresets.get_pose(CharacterPresets.SKIN, id, frame)
 
-
-# Shows the chosen hairstyle by swapping the hair texture.
 func change_hair(id: int) -> void:
 	hair.texture = CharacterPresets.get_texture(CharacterPresets.HAIR, id)
 
-
-# Shows the chosen eyes by swapping the eye texture.
 func change_eyes(id: int) -> void:
 	eye.texture = CharacterPresets.get_texture(CharacterPresets.EYES, id)

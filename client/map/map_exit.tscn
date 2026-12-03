@@ -7,7 +7,7 @@
 
 [sub_resource type="LabelSettings" id="LabelSettings_name"]
 font = ExtResource("4_font")
-font_size = 28
+font_size = 25
 outline_size = 14
 outline_color = Color(0, 0, 0, 1)
 
@@ -23,6 +23,8 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_right = 5.0
+offset_bottom = 5.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(20, 20)
@@ -34,12 +36,14 @@ ignore_texture_size = true
 stretch_mode = 5
 
 [node name="Label" type="Label" parent="." unique_id=1911162817]
-visible = false
 layout_mode = 0
-offset_top = -66.0
-offset_right = 520.0
-offset_bottom = -12.0
+offset_left = -141.0
+offset_top = -37.0
+offset_right = 177.0
+offset_bottom = 17.0
 label_settings = SubResource("LabelSettings_name")
+horizontal_alignment = 1
+autowrap_mode = 3
 
 [connection signal="mouse_entered" from="Arrow" to="." method="_on_arrow_mouse_entered"]
 [connection signal="mouse_exited" from="Arrow" to="." method="_on_arrow_mouse_exited"]

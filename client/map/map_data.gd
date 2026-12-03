@@ -12,48 +12,60 @@ extends Object
 
 const DEFAULT_MAP := "east_college"
 
-# Arrow spots, so every map puts the same direction in the same place.
-const POS_LEFT := Vector2(110, 540)
-const POS_RIGHT := Vector2(1810, 540)
-const POS_UPPER_LEFT := Vector2(130, 300)
-const POS_LOWER_LEFT := Vector2(130, 800)
-const POS_UPPER_RIGHT := Vector2(1790, 300)
-const POS_LOWER_RIGHT := Vector2(1790, 800)
+const POS_LEFT := Vector2(80, 540)
+const POS_RIGHT := Vector2(1840, 540)
+const POS_UPPER_LEFT := Vector2(80, 300)
+const POS_LOWER_LEFT := Vector2(80, 800)
+const POS_UPPER_RIGHT := Vector2(1840, 300)
+const POS_LOWER_RIGHT := Vector2(1840, 800)
 
 const MAPS := {
 	"east_college": {
 		"name": "East College",
 		"background": preload("res://client/assets/backgrounds/east-college.png"),
 		"exits": [
-			{"to": "ubben", "angle": 180.0, "pos": POS_LEFT},
-			{"to": "roy", "angle": 0.0, "pos": POS_RIGHT},
+			{"to": "hoover", "angle": 180.0, "pos": POS_LEFT},
+			{"to": "lilly", "angle": -135.0, "pos": POS_UPPER_LEFT},
+			{"to": "roy", "angle": -45.0, "pos": POS_UPPER_RIGHT},
+			{"to": "pi_phi", "angle": 0.0, "pos": POS_RIGHT},
+			{"to": "ubben", "angle": 135.0, "pos": POS_LOWER_LEFT},
 		],
+	},
+	"pi_phi":{
+		"name": "Phi Beta Phi",
+		"background": preload("res://client/assets/backgrounds/pi-phi.png"),
+		"exits": [
+			{"to": "roy", "angle": 180.0, "pos": POS_LEFT},
+			{"to": "east_college", "angle": 135.0, "pos": POS_LOWER_LEFT},
+		]
 	},
 	"ubben": {
 		"name": "Ubben Quad",
 		"background": preload("res://client/assets/backgrounds/ubben.png"),
 		"exits": [
-			{"to": "lilly", "angle": 180.0, "pos": POS_LEFT},
-			{"to": "hoover", "angle": -45.0, "pos": POS_UPPER_RIGHT},
-			{"to": "east_college", "angle": 45.0, "pos": POS_LOWER_RIGHT},
+			{"to": "east_college", "angle": 180.0, "pos": POS_LEFT},
+			{"to": "lilly", "angle": -45.0, "pos": POS_UPPER_RIGHT},
+			{"to": "hoover", "angle": 45.0, "pos": POS_LOWER_RIGHT},
 		],
 	},
 	"roy": {
 		"name": "Roy O. West Library",
 		"background": preload("res://client/assets/backgrounds/roy.png"),
 		"exits": [
-			{"to": "hoover", "angle": -135.0, "pos": POS_UPPER_LEFT},
+			{"to": "hoover", "angle": 180.0, "pos": POS_LEFT},
 			{"to": "east_college", "angle": 135.0, "pos": POS_LOWER_LEFT},
+			{"to": "pi_phi", "angle": 45.0, "pos": POS_LOWER_RIGHT},
 		],
 	},
 	"hoover": {
 		"name": "Hoover Dining Hall",
 		"background": preload("res://client/assets/backgrounds/hoover.png"),
 		"exits": [
-			{"to": "lilly", "angle": 180.0, "pos": POS_LEFT},
+			{"to": "lilly", "angle": -135.0, "pos": POS_UPPER_LEFT},
 			{"to": "roy", "angle": -45.0, "pos": POS_UPPER_RIGHT},
 			{"to": "east_college", "angle": 45.0, "pos": POS_LOWER_RIGHT},
 			{"to": "ubben", "angle": 135.0, "pos": POS_LOWER_LEFT},
+			{"to": "pi_phi", "angle": 0.0, "pos": POS_RIGHT},
 		],
 	},
 	"lilly": {
@@ -62,21 +74,17 @@ const MAPS := {
 		"exits": [
 			{"to": "hoover", "angle": -45.0, "pos": POS_UPPER_RIGHT},
 			{"to": "east_college", "angle": 45.0, "pos": POS_LOWER_RIGHT},
+			{"to": "ubben", "angle": 0.0, "pos": POS_RIGHT},
 		],
 	},
 }
 
 
-# True if this is a map id we know.
 static func has_map(id: String) -> bool:
 	return MAPS.has(id)
 
-
-# Returns a map's data, or the default map's if the id is unknown, so a bad id never leaves the screen blank.
 static func get_map(id: String) -> Dictionary:
 	return MAPS.get(id, MAPS[DEFAULT_MAP])
 
-
-# The name shown to players for a map id.
 static func display_name(id: String) -> String:
 	return str(get_map(id).get("name", ""))
